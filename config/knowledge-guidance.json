@@ -1,0 +1,1025 @@
+{
+  "template_version": "v2",
+  "variants": {
+    "10035-1": {
+      "remediate": {
+        "text": "HTTPS 응답에 Strict-Transport-Security 헤더가 포함되도록 HTTPS 요청을 처리하는 계층에 정책을 설정하세요.",
+        "citation_ids": [
+          "zap-10035-1-solution",
+          "wstg-hsts-fix",
+          "owasp-hsts-caution"
+        ]
+      },
+      "retest": {
+        "text": "HTTPS 응답에 Strict-Transport-Security 헤더가 있는지 확인하세요.",
+        "citation_ids": [
+          "zap-10035-1-summary",
+          "wstg-hsts-retest"
+        ]
+      },
+      "cautions": {
+        "text": "includeSubDomains나 preload를 적용하기 전에 대상 하위 도메인의 HTTPS 지원과 정책을 되돌리는 절차를 확인하세요.",
+        "citation_ids": [
+          "owasp-hsts-caution"
+        ]
+      }
+    },
+    "10035-2": {
+      "remediate": {
+        "text": "HSTS 해제가 의도된 경우인지 확인하세요. 보호를 적용하려는 경우 HTTPS 응답의 max-age에 양의 정수를 설정하세요.",
+        "citation_ids": [
+          "zap-10035-2-solution",
+          "wstg-hsts-fix",
+          "owasp-hsts-caution"
+        ]
+      },
+      "retest": {
+        "text": "HTTPS 응답에서 max-age가 운영 정책과 일치하는지 확인하세요.",
+        "citation_ids": [
+          "zap-10035-2-summary",
+          "wstg-hsts-retest"
+        ]
+      },
+      "cautions": {
+        "text": "includeSubDomains나 preload를 적용하기 전에 대상 하위 도메인의 HTTPS 지원과 정책을 되돌리는 절차를 확인하세요.",
+        "citation_ids": [
+          "owasp-hsts-caution"
+        ]
+      }
+    },
+    "10035-3": {
+      "remediate": {
+        "text": "앱, 웹 서버, 로드 밸런서 등 헤더를 추가하는 계층을 확인하고 한 곳에서만 HSTS 헤더를 보내도록 정리하세요.",
+        "citation_ids": [
+          "zap-10035-3-solution",
+          "wstg-hsts-fix",
+          "owasp-hsts-caution"
+        ]
+      },
+      "retest": {
+        "text": "같은 HTTPS 응답에 Strict-Transport-Security 헤더가 한 번만 나타나는지 확인하세요.",
+        "citation_ids": [
+          "zap-10035-3-summary",
+          "wstg-hsts-retest"
+        ]
+      },
+      "cautions": {
+        "text": "includeSubDomains나 preload를 적용하기 전에 대상 하위 도메인의 HTTPS 지원과 정책을 되돌리는 절차를 확인하세요.",
+        "citation_ids": [
+          "owasp-hsts-caution"
+        ]
+      }
+    },
+    "10035-4": {
+      "remediate": {
+        "text": "HSTS 헤더를 최종 HTTPS 응답에 설정하세요. HTTP 접속은 HTTPS로 리디렉션되도록 확인하세요.",
+        "citation_ids": [
+          "zap-10035-4-solution",
+          "wstg-hsts-fix",
+          "wstg-hsts-http-caution"
+        ]
+      },
+      "retest": {
+        "text": "HTTP에서 HTTPS로 이동한 뒤, 최종 HTTPS 응답에 HSTS 헤더가 있는지 확인하세요.",
+        "citation_ids": [
+          "zap-10035-4-summary",
+          "wstg-hsts-retest"
+        ]
+      },
+      "cautions": {
+        "text": "브라우저는 일반 HTTP 응답의 HSTS 헤더를 무시합니다. 리디렉션 뒤의 HTTPS 응답에서 헤더를 확인하세요.",
+        "citation_ids": [
+          "wstg-hsts-http-caution"
+        ]
+      }
+    },
+    "10035-5": {
+      "remediate": {
+        "text": "HTTPS 응답의 HSTS 헤더에 초 단위 max-age 지시문을 포함하세요.",
+        "citation_ids": [
+          "zap-10035-5-solution",
+          "wstg-hsts-fix",
+          "owasp-hsts-caution"
+        ]
+      },
+      "retest": {
+        "text": "HTTPS 응답의 HSTS 헤더에 올바른 max-age 값이 포함되어 있는지 확인하세요.",
+        "citation_ids": [
+          "zap-10035-5-summary",
+          "wstg-hsts-retest"
+        ]
+      },
+      "cautions": {
+        "text": "includeSubDomains나 preload를 적용하기 전에 대상 하위 도메인의 HTTPS 지원과 정책을 되돌리는 절차를 확인하세요.",
+        "citation_ids": [
+          "owasp-hsts-caution"
+        ]
+      }
+    },
+    "10035-6": {
+      "remediate": {
+        "text": "HSTS 정책을 HTML의 meta 태그에서 HTTPS 응답의 Strict-Transport-Security 헤더로 옮기세요.",
+        "citation_ids": [
+          "zap-10035-6-solution",
+          "wstg-hsts-fix",
+          "owasp-hsts-caution"
+        ]
+      },
+      "retest": {
+        "text": "HTTPS 응답 헤더에서 정책을 확인하세요. HTML meta 태그에만 설정된 정책은 브라우저가 적용하지 않습니다.",
+        "citation_ids": [
+          "zap-10035-6-summary",
+          "wstg-hsts-retest"
+        ]
+      },
+      "cautions": {
+        "text": "includeSubDomains나 preload를 적용하기 전에 대상 하위 도메인의 HTTPS 지원과 정책을 되돌리는 절차를 확인하세요.",
+        "citation_ids": [
+          "owasp-hsts-caution"
+        ]
+      }
+    },
+    "10035-7": {
+      "remediate": {
+        "text": "HTTPS 응답의 HSTS 정책에서 max-age 값을 초 단위 정수로 설정하고 지시문 주변의 잘못된 인용부호를 제거하세요.",
+        "citation_ids": [
+          "zap-10035-7-solution",
+          "wstg-hsts-fix",
+          "owasp-hsts-caution"
+        ]
+      },
+      "retest": {
+        "text": "HTTPS 응답의 max-age 지시문과 초 단위 정수 값을 확인하세요.",
+        "citation_ids": [
+          "zap-10035-7-summary",
+          "wstg-hsts-retest"
+        ]
+      },
+      "cautions": {
+        "text": "includeSubDomains나 preload를 적용하기 전에 대상 하위 도메인의 HTTPS 지원과 정책을 되돌리는 절차를 확인하세요.",
+        "citation_ids": [
+          "owasp-hsts-caution"
+        ]
+      }
+    },
+    "10035-8": {
+      "remediate": {
+        "text": "HTTPS 응답의 HSTS 값에 들어간 비표준 인용부호 등 예상하지 않은 문자를 확인하고 표준 지시문 형식으로 수정하세요.",
+        "citation_ids": [
+          "zap-10035-8-solution",
+          "wstg-hsts-fix",
+          "owasp-hsts-caution"
+        ]
+      },
+      "retest": {
+        "text": "HTTPS 응답의 HSTS 헤더 값을 다시 확인하고 잘못된 문자가 제거되었는지 검토하세요.",
+        "citation_ids": [
+          "zap-10035-8-summary",
+          "wstg-hsts-retest"
+        ]
+      },
+      "cautions": {
+        "text": "includeSubDomains나 preload를 적용하기 전에 대상 하위 도메인의 HTTPS 지원과 정책을 되돌리는 절차를 확인하세요.",
+        "citation_ids": [
+          "owasp-hsts-caution"
+        ]
+      }
+    },
+    "10038-1": {
+      "remediate": {
+        "text": "응답에 Content-Security-Policy 헤더를 추가하세요. 적용할 지시문은 페이지의 리소스와 사용 흐름을 확인해 정하세요.",
+        "citation_ids": [
+          "zap-10038-1-summary",
+          "owasp-csp-header-fix",
+          "owasp-csp-defense-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 페이지의 HTTPS 응답에 적용 중인 Content-Security-Policy 헤더가 포함되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10038-1-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "CSP는 다른 방어와 함께 적용하는 보안 정책입니다. 정책을 조정할 때 정상 리소스가 로드되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10038-1-summary",
+          "owasp-csp-defense-caution"
+        ]
+      }
+    },
+    "10038-2": {
+      "remediate": {
+        "text": "구형 CSP 헤더의 정책을 표준 Content-Security-Policy 응답 헤더로 옮기고 사이트 기능을 확인하세요.",
+        "citation_ids": [
+          "zap-10038-2-summary",
+          "owasp-csp-header-fix",
+          "owasp-csp-defense-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 응답에서 표준 Content-Security-Policy 헤더가 전달되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10038-2-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "CSP는 다른 방어와 함께 적용하는 보안 정책입니다. 정책을 조정할 때 정상 리소스가 로드되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10038-2-summary",
+          "owasp-csp-defense-caution"
+        ]
+      }
+    },
+    "10038-3": {
+      "remediate": {
+        "text": "보고 전용 정책의 위반 로그로 정상 리소스 영향을 확인하세요. 차단이 필요한 정책은 검토 후 Content-Security-Policy 헤더로 적용하세요.",
+        "citation_ids": [
+          "zap-10038-3-summary",
+          "owasp-csp-header-fix",
+          "owasp-csp-defense-caution",
+          "owasp-csp-report-test"
+        ]
+      },
+      "retest": {
+        "text": "보고 전용 헤더와 강제 적용 헤더를 구분해 확인하세요. 적용한 정책에서 정상 페이지 흐름과 브라우저의 위반 기록을 확인하세요.",
+        "citation_ids": [
+          "zap-10038-3-summary",
+          "zap-har-retest",
+          "owasp-csp-report-test"
+        ]
+      },
+      "cautions": {
+        "text": "CSP는 다른 방어와 함께 적용하는 보안 정책입니다. 정책을 조정할 때 정상 리소스가 로드되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10038-3-summary",
+          "owasp-csp-defense-caution"
+        ]
+      }
+    },
+    "10055-1": {
+      "remediate": {
+        "text": "X-Content-Security-Policy로 전달한 설정을 표준 Content-Security-Policy 응답 헤더로 옮겨 적용하세요.",
+        "citation_ids": [
+          "zap-10055-1-summary",
+          "owasp-csp-header-fix",
+          "owasp-csp-defense-caution"
+        ]
+      },
+      "retest": {
+        "text": "표준 Content-Security-Policy 응답 헤더에서 정책을 확인하고 구형 헤더 의존 여부를 점검하세요.",
+        "citation_ids": [
+          "zap-10055-1-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "CSP는 다른 방어와 함께 적용하는 보안 정책입니다. 정책을 조정할 때 정상 리소스가 로드되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10055-1-summary",
+          "owasp-csp-defense-caution"
+        ]
+      }
+    },
+    "10055-2": {
+      "remediate": {
+        "text": "X-WebKit-CSP로 전달한 설정을 표준 Content-Security-Policy 응답 헤더로 옮겨 적용하세요.",
+        "citation_ids": [
+          "zap-10055-2-summary",
+          "owasp-csp-header-fix",
+          "owasp-csp-defense-caution"
+        ]
+      },
+      "retest": {
+        "text": "표준 Content-Security-Policy 응답 헤더에서 정책을 확인하고 구형 헤더 의존 여부를 점검하세요.",
+        "citation_ids": [
+          "zap-10055-2-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "CSP는 다른 방어와 함께 적용하는 보안 정책입니다. 정책을 조정할 때 정상 리소스가 로드되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10055-2-summary",
+          "owasp-csp-defense-caution"
+        ]
+      }
+    },
+    "10055-4": {
+      "remediate": {
+        "text": "지시문별로 실제로 필요한 출처를 확인하고 과도하게 넓은 출처 허용을 줄이세요.",
+        "citation_ids": [
+          "zap-10055-4-summary",
+          "owasp-csp-strict-fix",
+          "owasp-csp-permissive-caution"
+        ]
+      },
+      "retest": {
+        "text": "새 응답에 적용된 CSP 지시문에서 와일드카드 또는 과도하게 넓은 출처가 줄었는지 확인하세요.",
+        "citation_ids": [
+          "zap-10055-4-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "지시문을 넓게 허용하면 CSP의 보호가 약해집니다. 정상 리소스를 확인한 뒤 필요한 출처만 허용하세요.",
+        "citation_ids": [
+          "zap-10055-4-summary",
+          "owasp-csp-permissive-caution"
+        ]
+      }
+    },
+    "10055-5": {
+      "remediate": {
+        "text": "인라인 자바스크립트를 정책이 허용하는 별도 스크립트로 옮기는 등 페이지를 조정한 뒤 script-src에서 unsafe-inline을 제거하세요.",
+        "citation_ids": [
+          "zap-10055-5-summary",
+          "owasp-csp-inline-fix",
+          "owasp-csp-defense-caution"
+        ]
+      },
+      "retest": {
+        "text": "script-src에 unsafe-inline이 남았는지 확인하고, 변경한 스크립트가 정상 흐름에서 작동하는지 점검하세요.",
+        "citation_ids": [
+          "zap-10055-5-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "CSP는 다른 방어와 함께 적용하는 보안 정책입니다. 정책을 조정할 때 정상 리소스가 로드되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10055-5-summary",
+          "owasp-csp-defense-caution"
+        ]
+      }
+    },
+    "10055-6": {
+      "retest": {
+        "text": "새 응답의 style-src에서 unsafe-inline의 사용 여부를 확인하고, 정상 화면이 의도대로 렌더링되는지 점검하세요.",
+        "citation_ids": [
+          "zap-10055-6-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "지시문을 넓게 허용하면 CSP의 보호가 약해집니다. 정상 리소스를 확인한 뒤 필요한 출처만 허용하세요.",
+        "citation_ids": [
+          "zap-10055-6-summary",
+          "owasp-csp-permissive-caution"
+        ]
+      },
+      "remediate": {
+        "text": "해당 응답의 style-src에서 unsafe-inline가 필요한 인라인 스타일을 먼저 확인하세요. 불필요한 허용은 줄이고 정상 스타일이 적용되는지 확인한 뒤 서버가 수정한 정책을 응답 헤더로 보내도록 설정하세요.",
+        "citation_ids": [
+          "zap-10055-6-summary",
+          "owasp-csp-header-fix",
+          "zap-10055-6-solution"
+        ]
+      }
+    },
+    "10055-7": {
+      "remediate": {
+        "text": "인라인 스크립트 사용을 검토하고 가능한 코드는 정책이 허용하는 별도 스크립트로 옮기세요. 변경 후 script-src에서 unsafe-hashes 사용이 필요한지 다시 확인하세요.",
+        "citation_ids": [
+          "zap-10055-7-summary",
+          "owasp-csp-inline-fix",
+          "owasp-csp-defense-caution"
+        ]
+      },
+      "retest": {
+        "text": "새 응답의 script-src에서 unsafe-hashes 사용 여부와 해당 스크립트의 정상 작동을 확인하세요.",
+        "citation_ids": [
+          "zap-10055-7-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "CSP는 다른 방어와 함께 적용하는 보안 정책입니다. 정책을 조정할 때 정상 리소스가 로드되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10055-7-summary",
+          "owasp-csp-defense-caution"
+        ]
+      }
+    },
+    "10055-8": {
+      "retest": {
+        "text": "새 응답의 style-src에서 unsafe-hashes 사용 여부를 확인하고, 변경한 스타일이 정상적으로 적용되는지 점검하세요.",
+        "citation_ids": [
+          "zap-10055-8-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "지시문을 넓게 허용하면 CSP의 보호가 약해집니다. 정상 리소스를 확인한 뒤 필요한 출처만 허용하세요.",
+        "citation_ids": [
+          "zap-10055-8-summary",
+          "owasp-csp-permissive-caution"
+        ]
+      },
+      "remediate": {
+        "text": "해당 응답의 style-src에서 unsafe-hashes가 필요한 인라인 스타일을 먼저 확인하세요. 불필요한 허용은 줄이고 정상 스타일이 적용되는지 확인한 뒤 서버가 수정한 정책을 응답 헤더로 보내도록 설정하세요.",
+        "citation_ids": [
+          "zap-10055-8-summary",
+          "owasp-csp-header-fix",
+          "zap-10055-8-solution"
+        ]
+      }
+    },
+    "10055-9": {
+      "remediate": {
+        "text": "CSP 헤더 값에 들어간 비표준 인용부호 등 비 ASCII 문자를 확인하고 정책이 브라우저에서 해석되는 형식으로 수정하세요.",
+        "citation_ids": [
+          "zap-10055-9-summary",
+          "zap-10055-9-solution",
+          "owasp-csp-permissive-caution"
+        ]
+      },
+      "retest": {
+        "text": "새 응답의 CSP 값과 브라우저의 정책 구문 오류를 확인하세요.",
+        "citation_ids": [
+          "zap-10055-9-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "지시문을 넓게 허용하면 CSP의 보호가 약해집니다. 정상 리소스를 확인한 뒤 필요한 출처만 허용하세요.",
+        "citation_ids": [
+          "zap-10055-9-summary",
+          "owasp-csp-permissive-caution"
+        ]
+      }
+    },
+    "10055-10": {
+      "remediate": {
+        "text": "eval처럼 문자열을 자바스크립트로 실행하는 코드가 필요한지 확인하고 줄인 뒤 script-src의 unsafe-eval 의존성을 제거하세요.",
+        "citation_ids": [
+          "zap-10055-10-summary",
+          "owasp-csp-eval-definition",
+          "owasp-csp-defense-caution",
+          "owasp-csp-strict-fix"
+        ]
+      },
+      "retest": {
+        "text": "새 응답의 script-src에서 unsafe-eval 사용 여부를 확인하고 정상 스크립트 흐름을 다시 검증하세요.",
+        "citation_ids": [
+          "zap-10055-10-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "CSP는 다른 방어와 함께 적용하는 보안 정책입니다. 정책을 조정할 때 정상 리소스가 로드되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10055-10-summary",
+          "owasp-csp-defense-caution"
+        ]
+      }
+    },
+    "10055-11": {
+      "remediate": {
+        "text": "meta 태그에서 적용할 수 없는 frame-ancestors 등의 정책은 Content-Security-Policy 응답 헤더에 설정하세요.",
+        "citation_ids": [
+          "zap-10055-11-summary",
+          "owasp-csp-header-fix",
+          "owasp-csp-meta-caution"
+        ]
+      },
+      "retest": {
+        "text": "해당 지시문이 meta 태그에만 남아 있지 않고 실제 CSP 응답 헤더에 적용됐는지 확인하세요.",
+        "citation_ids": [
+          "zap-10055-11-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "일부 CSP 지시문과 보고 기능은 meta 태그에서 지원되지 않습니다. 정책 전달 방식의 제한을 확인하세요.",
+        "citation_ids": [
+          "zap-10055-11-summary",
+          "owasp-csp-meta-caution"
+        ]
+      }
+    },
+    "10055-12": {
+      "remediate": {
+        "text": "응답 헤더와 HTML meta 태그의 CSP를 확인하고 적용할 정책을 관리할 수 있는 응답 헤더에 정리하세요.",
+        "citation_ids": [
+          "zap-10055-12-summary",
+          "owasp-csp-header-fix",
+          "owasp-csp-meta-caution"
+        ]
+      },
+      "retest": {
+        "text": "응답 헤더와 meta 태그의 정책을 다시 비교해 의도하지 않은 중복이나 상충이 생겼는지 확인하세요.",
+        "citation_ids": [
+          "zap-10055-12-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "일부 CSP 지시문과 보고 기능은 meta 태그에서 지원되지 않습니다. 정책 전달 방식의 제한을 확인하세요.",
+        "citation_ids": [
+          "zap-10055-12-summary",
+          "owasp-csp-meta-caution"
+        ]
+      }
+    },
+    "10055-13": {
+      "remediate": {
+        "text": "프레임에 포함될 수 있는 출처를 확인하고 frame-ancestors 값을 정책에 명시하세요.",
+        "citation_ids": [
+          "zap-10055-13-summary",
+          "owasp-csp-framing-fix",
+          "owasp-csp-ancestors-caution"
+        ]
+      },
+      "retest": {
+        "text": "CSP 응답 헤더에 frame-ancestors가 명시되어 있고, 허용할 프레임 동작이 의도대로인지 확인하세요.",
+        "citation_ids": [
+          "zap-10055-13-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "frame-ancestors는 default-src 값을 이어받지 않습니다. 프레임 허용 규칙을 별도로 검토하세요.",
+        "citation_ids": [
+          "zap-10055-13-summary",
+          "owasp-csp-ancestors-caution"
+        ]
+      }
+    },
+    "10055-3": {
+      "cautions": {
+        "text": "CSP에 대한 정보성 경고입니다. 현재 기록의 경고만으로 어떤 설정을 고치면 되는지 결정하기 어렵습니다. 사용 중인 정책과 브라우저의 구문·위반 기록을 함께 확인하세요.",
+        "citation_ids": [
+          "zap-10055-3-summary",
+          "owasp-csp-permissive-caution"
+        ]
+      },
+      "remediate": {
+        "text": "CSP 알림의 세부 내용과 브라우저의 정책 메시지로 적용 중인 지시문을 확인하세요. 정책이 전달되지 않는 경우 웹 서버나 프록시가 실제 응답에 Content-Security-Policy 헤더를 보내는지 점검하세요.",
+        "citation_ids": [
+          "zap-10055-3-solution",
+          "owasp-csp-header-fix"
+        ]
+      },
+      "retest": {
+        "text": "같은 페이지에서 수정 후 HAR을 다시 수집하세요. 실제 CSP 응답 헤더와 브라우저 정책 메시지를 함께 비교하세요.",
+        "citation_ids": [
+          "owasp-csp-header-fix",
+          "zap-har-retest"
+        ]
+      }
+    },
+    "10020-1": {
+      "remediate": {
+        "text": "페이지를 프레임에 포함할 수 있는 출처를 확인하고 CSP의 frame-ancestors 또는 적절한 X-Frame-Options 응답 헤더를 설정하세요.",
+        "citation_ids": [
+          "zap-10020-1-solution",
+          "owasp-csp-framing-fix",
+          "owasp-xfo-caution"
+        ]
+      },
+      "retest": {
+        "text": "페이지 응답 헤더에서 frame-ancestors 또는 X-Frame-Options가 적용되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10020-1-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "정상적으로 프레임을 사용하는 기능이 있는지 먼저 확인하세요. X-Frame-Options 헤더를 여러 값이나 중복 헤더로 전달하면 브라우저의 적용이 달라질 수 있습니다.",
+        "citation_ids": [
+          "owasp-xfo-caution",
+          "zap-10020-1-summary"
+        ]
+      }
+    },
+    "10020-2": {
+      "remediate": {
+        "text": "응답에 X-Frame-Options를 설정하는 계층을 확인해 하나의 올바른 헤더만 전달되도록 정리하세요.",
+        "citation_ids": [
+          "zap-10020-2-solution",
+          "owasp-csp-framing-fix",
+          "owasp-xfo-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 페이지 응답에서 X-Frame-Options 헤더가 한 번만 전달되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10020-2-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "정상적으로 프레임을 사용하는 기능이 있는지 먼저 확인하세요. X-Frame-Options 헤더를 여러 값이나 중복 헤더로 전달하면 브라우저의 적용이 달라질 수 있습니다.",
+        "citation_ids": [
+          "owasp-xfo-caution",
+          "zap-10020-2-summary"
+        ]
+      }
+    },
+    "10020-3": {
+      "remediate": {
+        "text": "HTML meta 태그에 있는 X-Frame-Options 설정을 실제 HTTP 응답 헤더로 옮기세요.",
+        "citation_ids": [
+          "zap-10020-3-solution",
+          "owasp-csp-framing-fix",
+          "owasp-xfo-caution"
+        ]
+      },
+      "retest": {
+        "text": "HTML meta 설정과 구분하여 HTTP 응답 헤더에 X-Frame-Options가 포함되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10020-3-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "정상적으로 프레임을 사용하는 기능이 있는지 먼저 확인하세요. X-Frame-Options 헤더를 여러 값이나 중복 헤더로 전달하면 브라우저의 적용이 달라질 수 있습니다.",
+        "citation_ids": [
+          "owasp-xfo-caution",
+          "zap-10020-3-summary"
+        ]
+      }
+    },
+    "10020-4": {
+      "remediate": {
+        "text": "프레임 사용 정책에 따라 X-Frame-Options에 DENY 또는 SAMEORIGIN을 설정하세요. 외부 출처를 지정할 필요가 있다면 CSP의 frame-ancestors를 검토하세요.",
+        "citation_ids": [
+          "zap-10020-4-solution",
+          "owasp-csp-framing-fix",
+          "owasp-xfo-caution"
+        ]
+      },
+      "retest": {
+        "text": "응답에서 X-Frame-Options 값이 올바르게 전달되는지 확인하고 정상 프레임 사용 흐름을 점검하세요.",
+        "citation_ids": [
+          "zap-10020-4-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "정상적으로 프레임을 사용하는 기능이 있는지 먼저 확인하세요. X-Frame-Options 헤더를 여러 값이나 중복 헤더로 전달하면 브라우저의 적용이 달라질 수 있습니다.",
+        "citation_ids": [
+          "owasp-xfo-caution",
+          "zap-10020-4-summary"
+        ]
+      }
+    },
+    "10019-1": {
+      "remediate": {
+        "text": "서버 응답의 실제 본문 형식에 맞는 Content-Type을 설정하세요. HTML, JSON, 이미지에 같은 값을 일괄 적용하기 전에 각각의 형식을 확인하세요.",
+        "citation_ids": [
+          "zap-10019-1-solution",
+          "owasp-content-type-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 리소스 응답에서 Content-Type이 비어 있지 않고 본문 형식과 일치하는지 확인하세요.",
+        "citation_ids": [
+          "zap-10019-1-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "브라우저가 처리하는 콘텐츠 유형은 실제 본문에 맞아야 합니다. 사용자 제공 콘텐츠가 웹 페이지로 렌더링되는 경우 특히 주의하세요.",
+        "citation_ids": [
+          "owasp-content-type-caution"
+        ]
+      }
+    },
+    "10019-2": {
+      "remediate": {
+        "text": "서버 응답의 실제 본문 형식에 맞는 Content-Type을 설정하세요. HTML, JSON, 이미지에 같은 값을 일괄 적용하기 전에 각각의 형식을 확인하세요.",
+        "citation_ids": [
+          "zap-10019-2-solution",
+          "owasp-content-type-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 리소스 응답에서 Content-Type이 비어 있지 않고 본문 형식과 일치하는지 확인하세요.",
+        "citation_ids": [
+          "zap-10019-2-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "브라우저가 처리하는 콘텐츠 유형은 실제 본문에 맞아야 합니다. 사용자 제공 콘텐츠가 웹 페이지로 렌더링되는 경우 특히 주의하세요.",
+        "citation_ids": [
+          "owasp-content-type-caution"
+        ]
+      }
+    },
+    "10021": {
+      "remediate": {
+        "text": "응답 본문에 맞는 Content-Type을 설정하고 X-Content-Type-Options를 nosniff로 설정하세요.",
+        "citation_ids": [
+          "zap-10021-solution",
+          "owasp-content-type-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 리소스 응답에서 Content-Type과 X-Content-Type-Options: nosniff 값을 확인하세요.",
+        "citation_ids": [
+          "zap-10021-summary",
+          "zap-har-retest"
+        ]
+      },
+      "cautions": {
+        "text": "브라우저가 처리하는 콘텐츠 유형은 실제 본문에 맞아야 합니다. 사용자 제공 콘텐츠가 웹 페이지로 렌더링되는 경우 특히 주의하세요.",
+        "citation_ids": [
+          "owasp-content-type-caution"
+        ]
+      }
+    },
+    "10011": {
+      "remediate": {
+        "text": "HTTPS에서 쓰는 세션 쿠키나 민감한 쿠키의 Set-Cookie에 Secure 속성을 설정하세요.",
+        "citation_ids": [
+          "owasp-cookie-secure-fix",
+          "owasp-cookie-secure-caution"
+        ]
+      },
+      "retest": {
+        "text": "같은 로그인 흐름을 재현하고, HTTPS 응답의 Set-Cookie 또는 브라우저 쿠키 정보에서 Secure 속성이 적용됐는지 확인하세요.",
+        "citation_ids": [
+          "zap-10011-summary",
+          "wstg-cookie-retest"
+        ]
+      },
+      "cautions": {
+        "text": "사이트가 HTTPS를 사용하더라도 세션 쿠키에 Secure 속성을 별도로 설정해야 합니다.",
+        "citation_ids": [
+          "owasp-cookie-secure-caution"
+        ]
+      }
+    },
+    "10010": {
+      "remediate": {
+        "text": "브라우저 스크립트가 읽을 필요 없는 세션 쿠키에 HttpOnly 속성을 설정하세요.",
+        "citation_ids": [
+          "owasp-cookie-httponly-fix",
+          "wstg-httponly-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 흐름에서 받은 Set-Cookie 또는 브라우저 쿠키 정보에 HttpOnly 속성이 적용됐는지 확인하세요.",
+        "citation_ids": [
+          "zap-10010-summary",
+          "wstg-cookie-retest"
+        ]
+      },
+      "cautions": {
+        "text": "HttpOnly는 스크립트의 쿠키 읽기를 제한합니다. 페이지에서 악성 스크립트가 실행되는 위험은 별도로 관리하세요.",
+        "citation_ids": [
+          "wstg-httponly-caution"
+        ]
+      }
+    },
+    "10054-1": {
+      "remediate": {
+        "text": "세션 쿠키의 SameSite를 명시적으로 설정하세요. Strict 또는 Lax 중 필요한 탐색 흐름에 맞는 값을 선택하세요.",
+        "citation_ids": [
+          "owasp-cookie-samesite-fix",
+          "wstg-samesite-caution"
+        ]
+      },
+      "retest": {
+        "text": "같은 로그인 흐름의 Set-Cookie 또는 브라우저 쿠키 정보에서 SameSite 값이 명시적으로 적용되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10054-1-summary",
+          "wstg-cookie-retest",
+          "wstg-samesite-caution"
+        ]
+      },
+      "cautions": {
+        "text": "SameSite가 생략되었을 때의 동작은 브라우저에 따라 달라질 수 있습니다. 로그인에 필요한 사이트 간 이동을 함께 확인하세요.",
+        "citation_ids": [
+          "wstg-samesite-caution"
+        ]
+      }
+    },
+    "10054-2": {
+      "remediate": {
+        "text": "세션 쿠키에 적용할 SameSite 값을 로그인 흐름에 맞게 선택하세요. 교차 사이트 쿠키가 꼭 필요한 경우 SameSite=None과 Secure를 함께 설정하고, 그 외 세션은 Strict 또는 Lax를 검토하세요.",
+        "citation_ids": [
+          "owasp-cookie-samesite-fix",
+          "wstg-samesite-none-caution"
+        ]
+      },
+      "retest": {
+        "text": "같은 로그인 흐름의 Set-Cookie에서 SameSite 값과 정상 이동을 확인하세요. 의도적으로 SameSite=None을 사용한다면 Secure도 확인하세요.",
+        "citation_ids": [
+          "zap-10054-2-summary",
+          "wstg-cookie-retest",
+          "wstg-samesite-none-caution"
+        ]
+      },
+      "cautions": {
+        "text": "SameSite=None은 쿠키의 교차 사이트 전송을 허용합니다. 의도적으로 사용하는 경우 Secure를 함께 설정하세요.",
+        "citation_ids": [
+          "wstg-samesite-none-caution"
+        ]
+      }
+    },
+    "10054-3": {
+      "remediate": {
+        "text": "세션 쿠키의 SameSite를 명시적으로 설정하세요. Strict 또는 Lax 중 필요한 탐색 흐름에 맞는 값을 선택하세요.",
+        "citation_ids": [
+          "owasp-cookie-samesite-fix",
+          "wstg-samesite-caution"
+        ]
+      },
+      "retest": {
+        "text": "같은 로그인 흐름의 Set-Cookie 또는 브라우저 쿠키 정보에서 SameSite 값이 명시적으로 적용되는지 확인하세요.",
+        "citation_ids": [
+          "zap-10054-3-summary",
+          "wstg-cookie-retest",
+          "wstg-samesite-caution"
+        ]
+      },
+      "cautions": {
+        "text": "SameSite가 생략되었을 때의 동작은 브라우저에 따라 달라질 수 있습니다. 로그인에 필요한 사이트 간 이동을 함께 확인하세요.",
+        "citation_ids": [
+          "wstg-samesite-caution"
+        ]
+      }
+    },
+    "10040": {
+      "remediate": {
+        "text": "HTTPS 페이지에서 불러오는 HTTP 리소스를 확인하고, HTTPS로 제공되는 리소스로 참조를 바꾸세요.",
+        "citation_ids": [
+          "zap-10040-solution",
+          "wstg-mixed-caution"
+        ]
+      },
+      "retest": {
+        "text": "같은 HTTPS 페이지를 다시 열어 네트워크 기록과 페이지 소스에서 HTTP 리소스 요청이 남아 있는지 확인하세요.",
+        "citation_ids": [
+          "zap-10040-summary",
+          "wstg-mixed-retest"
+        ]
+      },
+      "cautions": {
+        "text": "브라우저의 HTTP 요청 업그레이드 동작에 의존하지 말고 페이지에 남은 HTTP 주소를 확인하세요.",
+        "citation_ids": [
+          "wstg-mixed-caution"
+        ]
+      }
+    },
+    "10098": {
+      "remediate": {
+        "text": "교차 출처 접근이 필요한 응답에만 CORS를 적용하고, 필요한 출처를 구체적으로 허용하세요. 공개 응답과 민감 응답의 정책을 함께 확인하세요.",
+        "citation_ids": [
+          "owasp-cors-fix",
+          "owasp-cors-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 응답의 Access-Control-Allow-Origin 값을 확인하고, 민감 응답에서 의도하지 않은 와일드카드 허용이 남아 있는지 점검하세요.",
+        "citation_ids": [
+          "zap-10098-summary",
+          "wstg-cors-retest"
+        ]
+      },
+      "cautions": {
+        "text": "CORS 헤더만으로 서버의 인증이나 권한 검사를 대신할 수 없습니다. 실제 응답의 민감도와 접근 제어를 별도로 확인하세요.",
+        "citation_ids": [
+          "owasp-cors-caution"
+        ]
+      }
+    },
+    "10023": {
+      "remediate": {
+        "text": "운영 환경의 상세 디버그 출력을 제한하고, 사용자에게는 일반 오류 메시지를 반환하세요. 조사에 필요한 자세한 오류 정보는 서버 로그에 남기세요.",
+        "citation_ids": [
+          "owasp-error-fix",
+          "zap-10023-solution"
+        ]
+      },
+      "retest": {
+        "text": "허가된 동일 오류 상황에서 외부 응답의 상세 정보 노출 여부를 다시 확인하세요. 응답 상태와 오류 본문을 함께 살펴보세요.",
+        "citation_ids": [
+          "wstg-error-retest",
+          "wstg-error-caution"
+        ]
+      },
+      "cautions": {
+        "text": "이 경고는 오류 응답 후보입니다. 상태 코드만으로 판단하지 말고 응답의 오류 문구와 민감 정보 노출 여부를 확인하세요.",
+        "citation_ids": [
+          "zap-10023-summary",
+          "wstg-error-caution"
+        ]
+      }
+    },
+    "10036-1": {
+      "remediate": {
+        "text": "외부 응답의 Server 헤더를 제거하거나 서비스에 불필요한 기술 정보를 줄이세요.",
+        "citation_ids": [
+          "owasp-server-fix",
+          "wstg-server-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 요청의 응답 헤더에서 Server 값에 제품이나 버전 정보가 남아 있는지 확인하세요.",
+        "citation_ids": [
+          "zap-10036-1-summary",
+          "wstg-server-retest"
+        ]
+      },
+      "cautions": {
+        "text": "응답 헤더의 노출을 줄인 뒤에도 서버와 프레임워크의 보안 업데이트를 별도로 관리하세요.",
+        "citation_ids": [
+          "wstg-server-caution"
+        ]
+      }
+    },
+    "10036-2": {
+      "remediate": {
+        "text": "외부 응답의 Server 헤더를 제거하거나 서비스에 불필요한 기술 정보를 줄이세요.",
+        "citation_ids": [
+          "owasp-server-fix",
+          "wstg-server-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 요청의 응답 헤더에서 Server 값에 제품이나 버전 정보가 남아 있는지 확인하세요.",
+        "citation_ids": [
+          "zap-10036-2-summary",
+          "wstg-server-retest"
+        ]
+      },
+      "cautions": {
+        "text": "응답 헤더의 노출을 줄인 뒤에도 서버와 프레임워크의 보안 업데이트를 별도로 관리하세요.",
+        "citation_ids": [
+          "wstg-server-caution"
+        ]
+      }
+    },
+    "10037": {
+      "remediate": {
+        "text": "외부 응답의 X-Powered-By 헤더를 제거하거나 서비스에 불필요한 기술 정보를 줄이세요.",
+        "citation_ids": [
+          "owasp-poweredby-fix",
+          "wstg-framework-caution"
+        ]
+      },
+      "retest": {
+        "text": "동일 요청의 응답 헤더에서 X-Powered-By 값에 제품이나 버전 정보가 남아 있는지 확인하세요.",
+        "citation_ids": [
+          "zap-10037-summary",
+          "wstg-framework-retest"
+        ]
+      },
+      "cautions": {
+        "text": "응답 헤더의 노출을 줄인 뒤에도 서버와 프레임워크의 보안 업데이트를 별도로 관리하세요.",
+        "citation_ids": [
+          "wstg-framework-caution"
+        ]
+      }
+    },
+    "SL-XSS-READ-01": {
+      "remediate": {
+        "text": "입력값을 출력하는 HTML·속성·스크립트 문맥에 맞는 인코딩을 적용하세요. 일반 텍스트는 안전한 텍스트 API로 표시하고, 사용자 HTML을 허용해야 하면 유지보수되는 정화 도구를 사용하세요.",
+        "citation_ids": [
+          "owasp-xss-fix"
+        ]
+      },
+      "retest": {
+        "text": "같은 입력 위치에서 응답에 반사되는 값과 출력 인코딩을 다시 확인하세요. SiteLens 재검사 화면에서 정상 응답, 시험 응답, 반복 확인 결과를 함께 확인하세요.",
+        "citation_ids": [
+          "wstg-reflected-retest"
+        ]
+      },
+      "cautions": {
+        "text": "HTML·JavaScript·URL·CSS는 서로 다른 문맥입니다. 한 문맥의 인코딩을 다른 문맥에도 안전하다고 가정하지 마세요. 이 결과의 판정 상태와 수집 범위를 별도로 확인하세요.",
+        "citation_ids": [
+          "owasp-xss-caution"
+        ]
+      }
+    },
+    "SL-AUTHZ-READ-01": {
+      "remediate": {
+        "text": "서버에서 모든 자료 요청에 대한 접근 권한을 검사하세요. 로그인 여부와 별도로 요청 계정이 해당 자료를 볼 수 있는지 확인해야 합니다.",
+        "citation_ids": [
+          "owasp-authz-fix",
+          "owasp-authz-caution"
+        ]
+      },
+      "retest": {
+        "text": "서로 다른 자료를 소유한 두 시험 계정으로 정상 접근과 다른 계정 자료 접근을 다시 비교하세요. 두 계정의 인증 상태와 자료의 실제 공유 정책을 먼저 확인하세요.",
+        "citation_ids": [
+          "wstg-idor-retest",
+          "owasp-authz-caution"
+        ]
+      },
+      "cautions": {
+        "text": "인증된 계정이라도 모든 자료를 볼 권한이 있는 것은 아닙니다. 공개 자료 또는 공유가 허용된 자료인지 확인하고, 응답 상태 코드만으로 권한 위반이나 수정 완료를 확정하지 마세요.",
+        "citation_ids": [
+          "owasp-authz-caution"
+        ]
+      }
+    }
+  }
+}

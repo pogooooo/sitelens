@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=80"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sitelens"
+version = "0.2.0"
+description = "Scoped browser security analysis and evidence-based guidance for SiteLens"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "cryptography==50.0.2",
+    "argon2-cffi==25.1.0",
+    "fastapi>=0.115,<1",
+    "httpx>=0.28,<1",
+    "pyyaml==6.0.3",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+embeddings = [
+    "numpy==2.5.4",
+    "onnxruntime==1.31.1",
+    "tokenizers==0.23.3",
+]
+
+[project.scripts]
+sitelens = "sitelens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["backend"]

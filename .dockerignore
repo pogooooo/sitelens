@@ -1,0 +1,8 @@
+*
+!config/
+!config/engine-lock.json
+!config/Dockerfile.zap
+!config/Dockerfile.browser
+!backend/
+!backend/sitelens/
+!backend/sitelens/browser_runner.py

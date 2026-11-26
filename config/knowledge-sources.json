@@ -1,0 +1,1398 @@
+{
+  "version": 1,
+  "engine_lock_hash": "4e99a3d520c7997a718a7ac7052dcf660944897f49a76d0fe7e7b0ccd7fa91a4",
+  "reviewed_by": "SiteLens initial source review",
+  "repositories": {
+    "zap": {
+      "repository": "zaproxy/zaproxy-website",
+      "revision": "b19566addf0f0e63de3d3b8fafaaf867d0b9d39a",
+      "license": "MIT",
+      "license_file": "LICENSE"
+    },
+    "cheatsheets": {
+      "repository": "OWASP/CheatSheetSeries",
+      "revision": "9c87d0a0e9411de028b9d7eb853872082d6d3382",
+      "license": "CC-BY-SA-4.0",
+      "license_file": "LICENSE.md"
+    },
+    "wstg": {
+      "repository": "OWASP/wstg",
+      "revision": "4d58b98e50bb8462491d7fd226864352d489c979",
+      "license": "CC-BY-SA-4.0",
+      "license_file": "LICENSE"
+    }
+  },
+  "zap_alerts": {
+    "10035-1": "013df84d4da1a09714dd66f001de1c727aee69cb3a06689f782d9f0102f35c46",
+    "10035-2": "893cc975ea6063242540b48b8983fd344fc3fe76aa8d27591bfbab968611d299",
+    "10035-3": "daeea8e02952163024da793adbce0a2130ceb95771dc56d27d9b61dc6f3ffbd3",
+    "10035-4": "4aae8d701380742c233294d3bc91cc2add03c1ae29cdf4b3a0e50599ae4a70b9",
+    "10035-5": "7b23d6c0e8314cc3e528e52fc4cd8784bb598360574f36e67cf1cc0104002155",
+    "10035-6": "87cb565c5972b24c039de6f2975ce4618caf62969ae1fa1a96c459f757ccaf53",
+    "10035-7": "14e617bf40f1a8cc62f950a1da53a1dc1fe2e4e2cd70f252caf5320b5bd7c07c",
+    "10035-8": "66ccfabf89166754d440953c88e21b57a1a162dc2979b8e5020abe172e57b325",
+    "10038-1": "01ba8ed4df2799fb928419e6a4422bf02574279312ba75563ed727c0dc0c968a",
+    "10038-2": "9bb8ea010c6c2f1876d10c482263b26930e1349e93f9dd82830157f0ef1ff1ab",
+    "10038-3": "46b27a59eaf23478482f7da671b9b722357b5989378ad2962d1036637a6ebafa",
+    "10055-1": "72966b064451f2b6408c1270755592ab331ad80262d2a9edd2ab558b863f9a92",
+    "10055-2": "8f929888099aacfe242422604edcb67991651fbc6298462dc52dcba377d93eec",
+    "10055-3": "cd47a2b53317ae1bc5ee19a85505ce4c7cda09eff839fc645b525faded4eb6ef",
+    "10055-4": "e806559e9eabeb101764465fe0243100fd26495eaf14ce1ea685a2cc2ccb1f7a",
+    "10055-5": "c542158131093ca675e8d33b37fe913d2cc305ce1935f874de482c63e7c1fc7d",
+    "10055-6": "4961e37d4b6efa335a2b430d4376901c284545db5515e9d53dbe2ae52a880d2a",
+    "10055-7": "0b6e2cd97c109d629fb10d0f2006ed28abd5ce7963bb02ba0915959dd8440d3e",
+    "10055-8": "317bc15351438e798588eb568047423cc2b8dc94d77021fd94f39778a8e770ce",
+    "10055-9": "84165f8469030df08ad4702c0fe642dd39cd5f4c4d04bee3721ad3e0f3360c4c",
+    "10055-10": "970c9e39c99b51f2e6c5ab7f3e8c4e1356a3fb388d9877f821030a5937acc7c3",
+    "10055-11": "947322a2c51ae0c47b30445083c99afb9fe5461040c9ff95b42e00e330009ce0",
+    "10055-12": "e8f316e982f3f6d518f651ac9e588c9898a282bdb602d7cf57a8741dcddc2419",
+    "10055-13": "7985af56e2815940111bad142384a9ddbab48e78725a68485e152ba37b64b0d1",
+    "10020-1": "1eeac2230d8aa2cf369a43375f34de61775d5ef7d538f91f7def9b0b06523efd",
+    "10020-2": "cefa749b8e1f38a98daa51c392926411a14bb83dd887c0fa8433a04b2ab3677f",
+    "10020-3": "3ad2d3692082a5f60950c805eaae08d6636a732c9df3cb7ee6b0a90e1b48bf24",
+    "10020-4": "fc5099861b92af54abbfe3d51e9a39c187bb480ff94001af61a9d30086d8d820",
+    "10019-1": "16bf20a597c2f0f033cdd84e3aabe7e657395589764cb3c3704e55649a894716",
+    "10019-2": "ba153f7d462ca4dee9d50c2411d77a556fa86c867b7978185e8fd989de31f6a8",
+    "10021": "3fa0bd7b7f628c06d4327fac34e5fae7419ec2b8533e6e2e27846abb87232d51",
+    "10011": "8b4a8df6ebc9908f82166286534a53bc5069afce645acacf81fae2dbc43006bf",
+    "10010": "846dcdc17806fd3466e8e5098b5382afe61a3e905179b11d1d6b2c4d4ffb10b8",
+    "10054-1": "3c9d5427cb8de009b40b95f60c6437a160d06532dc6165f0a279a1269a6561a2",
+    "10054-2": "ed2aa2877de430a1cad4c455277fda7eedb56b1b28fe5b5b985366c02f1ecaa6",
+    "10054-3": "369b476c27f479b258152768700a9347f80be829c02f15a5b9a06dad2c06da19",
+    "10040": "d9804bc9992f6dedd9ee23203045baa862af13c07eb602fa5dbc0ba84b8d16a7",
+    "10098": "fb93b4e6f37733911c9f30ce63652ff5e4e85132297f132e8ec2d1da38aff4f1",
+    "10023": "e08c715b8f3fb29e4612e9b401a354d042b420de1ec361ed194f3dd6ef32432d",
+    "10036-1": "ecc88c47004c6e107f60d8013702b6ad2bb462baa140c0fc2642d1717162b474",
+    "10036-2": "5ca01ea16464ea9d01df0319913f77eae8c4b635dc0f0a8eff3b50ef46965393",
+    "10037": "d784fc4b8137d69b690911c375d3fa16bfc164b1048995ee2da018e704c37235"
+  },
+  "documents": {
+    "har": {
+      "repo": "zap",
+      "path": "site/content/docs/desktop/addons/import-export/_index.md",
+      "url": "https://www.zaproxy.org/docs/desktop/addons/import-export/",
+      "title": "ZAP Import/Export",
+      "sha256": "feea1a8ae0cdee9aba7aecc018da51668e962de1a15cbf5f6e792c8cb7f55a55",
+      "chunks": [
+        {
+          "id": "zap-har-retest",
+          "anchor": "import-har-http-archive-file",
+          "section": "Import HAR (HTTP Archive File)",
+          "role": "verification",
+          "lines": [
+            39,
+            39
+          ],
+          "before": " Optionally select",
+          "aliases": [
+            "HAR import passive retest HTTP Archive 재검사 수동 분석"
+          ]
+        }
+      ]
+    },
+    "HTTP_Headers": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/HTTP_Headers_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+      "title": "HTTP Security Response Headers Cheat Sheet",
+      "sha256": "df04323a8b10ef16cf3a248dc1431fc3d19edde6d905e70754f36ab0f3a045d6",
+      "chunks": [
+        {
+          "id": "owasp-mime-fix",
+          "anchor": "x-content-type-options",
+          "section": "X-Content-Type-Options › Recommendation",
+          "role": "remediation",
+          "lines": [
+            49,
+            51
+          ],
+          "aliases": [
+            "MIME nosniff 미디어 유형 스니핑"
+          ]
+        },
+        {
+          "id": "owasp-content-type-caution",
+          "anchor": "content-type",
+          "section": "Content-Type",
+          "role": "caution",
+          "lines": [
+            67,
+            69
+          ],
+          "aliases": [
+            "Content-Type media type XSS MIME 응답 콘텐츠 유형"
+          ]
+        },
+        {
+          "id": "owasp-server-fix",
+          "anchor": "server",
+          "section": "Server › Recommendation",
+          "role": "remediation",
+          "lines": [
+            209,
+            210
+          ],
+          "aliases": [
+            "server banner remove disclosure 웹서버 정보 제거"
+          ]
+        },
+        {
+          "id": "owasp-server-caution",
+          "anchor": "server",
+          "section": "Server › Recommendation and caveat",
+          "role": "caution",
+          "lines": [
+            209,
+            212
+          ]
+        },
+        {
+          "id": "owasp-poweredby-fix",
+          "anchor": "x-powered-by",
+          "section": "X-Powered-By › Recommendation",
+          "role": "remediation",
+          "lines": [
+            220,
+            220
+          ]
+        },
+        {
+          "id": "owasp-poweredby-caution",
+          "anchor": "x-powered-by",
+          "section": "X-Powered-By › Recommendation and caveat",
+          "role": "caution",
+          "lines": [
+            220,
+            222
+          ]
+        }
+      ]
+    },
+    "HTTP_Strict_Transport_Security": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html",
+      "title": "HTTP Strict Transport Security Cheat Sheet",
+      "sha256": "5475d02d74e8715c1aec0a641bf1bb0ec05b9cdd4f5754d33d147047f2d00bd5",
+      "chunks": [
+        {
+          "id": "owasp-hsts-definition",
+          "anchor": "introduction",
+          "section": "Introduction",
+          "role": "definition",
+          "lines": [
+            5,
+            5
+          ],
+          "aliases": [
+            "Strict-Transport-Security HTTPS HSTS 전송 보안 헤더"
+          ]
+        },
+        {
+          "id": "owasp-hsts-caution",
+          "anchor": "examples",
+          "section": "Examples › Subdomain and preload impact",
+          "role": "caution",
+          "lines": [
+            26,
+            37
+          ]
+        }
+      ]
+    },
+    "Content_Security_Policy": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+      "title": "Content Security Policy Cheat Sheet",
+      "sha256": "4d5e2f4d1c42ae58672fabb8088b2254ce5e6990432b58e110604942f14b34d0",
+      "chunks": [
+        {
+          "id": "owasp-csp-header-fix",
+          "anchor": "1-content-security-policy-header",
+          "section": "Policy Delivery › Content-Security-Policy Header",
+          "role": "remediation",
+          "lines": [
+            88,
+            94
+          ],
+          "aliases": [
+            "CSP header enforced 응답 헤더 정책 적용"
+          ]
+        },
+        {
+          "id": "owasp-csp-report-test",
+          "anchor": "2-content-security-policy-report-only-header",
+          "section": "Policy Delivery › Content-Security-Policy-Report-Only Header",
+          "role": "verification",
+          "lines": [
+            100,
+            110
+          ],
+          "aliases": [
+            "CSP report only monitor browser console 보고 전용 재검사"
+          ]
+        },
+        {
+          "id": "owasp-csp-defense-caution",
+          "anchor": "defense-in-depth",
+          "section": "Defense in Depth",
+          "role": "caution",
+          "lines": [
+            76,
+            80
+          ]
+        },
+        {
+          "id": "owasp-csp-meta-caution",
+          "anchor": "3-content-security-policy-meta-tag",
+          "section": "Policy Delivery › Content-Security-Policy Meta Tag",
+          "role": "caution",
+          "lines": [
+            122,
+            122
+          ]
+        },
+        {
+          "id": "owasp-csp-ancestors-caution",
+          "anchor": "navigation-directives",
+          "section": "Detailed CSP Directives › Navigation Directives",
+          "role": "caution",
+          "lines": [
+            240,
+            243
+          ],
+          "aliases": [
+            "CSP frame ancestors fallback default-src 프레임 제한"
+          ]
+        },
+        {
+          "id": "owasp-csp-strict-fix",
+          "anchor": "strict-csp",
+          "section": "Strict CSP",
+          "role": "remediation",
+          "lines": [
+            138,
+            145
+          ]
+        },
+        {
+          "id": "owasp-csp-permissive-caution",
+          "anchor": "detailed-csp-directives",
+          "section": "Detailed CSP Directives",
+          "role": "caution",
+          "lines": [
+            200,
+            200
+          ]
+        },
+        {
+          "id": "owasp-csp-inline-fix",
+          "anchor": "refactoring-inline-code",
+          "section": "Refactoring inline code",
+          "role": "remediation",
+          "lines": [
+            347,
+            352
+          ],
+          "aliases": [
+            "unsafe-inline inline script handler CSP 인라인 자바스크립트"
+          ]
+        },
+        {
+          "id": "owasp-csp-eval-definition",
+          "anchor": "3-restricting-unsafe-javascript",
+          "section": "Defense against XSS › Restricting Unsafe JavaScript",
+          "role": "definition",
+          "lines": [
+            37,
+            37
+          ]
+        },
+        {
+          "id": "owasp-csp-framing-fix",
+          "anchor": "preventing-framing-attacks-clickjacking-cross-site-leaks",
+          "section": "Preventing framing attacks (clickjacking, cross-site leaks)",
+          "role": "remediation",
+          "lines": [
+            330,
+            335
+          ]
+        }
+      ]
+    },
+    "Clickjacking_Defense": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/Clickjacking_Defense_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html",
+      "title": "Clickjacking Defense Cheat Sheet",
+      "sha256": "01d29bea979845416ea4ba7b68a4ecfa03da555ede0b6b0084d4c6b9cf2e8518",
+      "chunks": [
+        {
+          "id": "owasp-clickjacking-definition",
+          "anchor": "introduction",
+          "section": "Introduction",
+          "role": "definition",
+          "lines": [
+            7,
+            12
+          ],
+          "aliases": [
+            "clickjacking x-frame-options frame-ancestors 클릭재킹 프레임"
+          ]
+        },
+        {
+          "id": "owasp-xfo-fix",
+          "anchor": "implementation",
+          "section": "Defending with X-Frame-Options Response Headers › Implementation",
+          "role": "remediation",
+          "lines": [
+            80,
+            80
+          ]
+        },
+        {
+          "id": "owasp-xfo-caution",
+          "anchor": "limitations_1",
+          "section": "Defending with X-Frame-Options Response Headers › Limitations",
+          "role": "caution",
+          "lines": [
+            88,
+            91
+          ]
+        }
+      ]
+    },
+    "Session_Management": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/Session_Management_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "title": "Session Management Cheat Sheet",
+      "sha256": "f4350da6e2922c80dc8312ec69e86749b7bf82512cdd80d5295505472080867d",
+      "chunks": [
+        {
+          "id": "owasp-cookie-secure-fix",
+          "anchor": "secure-attribute",
+          "section": "Cookies › Secure Attribute",
+          "role": "remediation",
+          "lines": [
+            133,
+            133
+          ],
+          "aliases": [
+            "cookie Secure flag Set-Cookie HTTPS 세션 쿠키 보안 전송"
+          ]
+        },
+        {
+          "id": "owasp-cookie-secure-caution",
+          "anchor": "secure-attribute",
+          "section": "Cookies › Secure Attribute",
+          "role": "caution",
+          "lines": [
+            135,
+            135
+          ]
+        },
+        {
+          "id": "owasp-cookie-httponly-fix",
+          "anchor": "httponly-attribute",
+          "section": "Cookies › HttpOnly Attribute",
+          "role": "remediation",
+          "lines": [
+            141,
+            141
+          ],
+          "aliases": [
+            "HttpOnly JavaScript document.cookie 세션 쿠키 접근 제한"
+          ]
+        },
+        {
+          "id": "owasp-cookie-samesite-fix",
+          "anchor": "samesite-attribute",
+          "section": "Cookies › SameSite Attribute",
+          "role": "remediation",
+          "lines": [
+            149,
+            149
+          ],
+          "aliases": [
+            "SameSite Strict Lax None 쿠키 교차 사이트 요청"
+          ]
+        }
+      ]
+    },
+    "HTML5_Security": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/HTML5_Security_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "title": "HTML5 Security Cheat Sheet",
+      "sha256": "e60bd4a55f5233938ffcbb3fdf429f13cdc663b8e659a77aeb633bc1e37d2c96",
+      "chunks": [
+        {
+          "id": "owasp-cors-fix",
+          "anchor": "cross-origin-resource-sharing",
+          "section": "Communication APIs › Cross Origin Resource Sharing",
+          "role": "remediation",
+          "lines": [
+            24,
+            27
+          ],
+          "aliases": [
+            "CORS Access-Control-Allow-Origin 허용 출처 와일드카드"
+          ]
+        },
+        {
+          "id": "owasp-cors-caution",
+          "anchor": "cross-origin-resource-sharing",
+          "section": "Communication APIs › Cross Origin Resource Sharing",
+          "role": "caution",
+          "lines": [
+            27,
+            30
+          ]
+        }
+      ]
+    },
+    "Error_Handling": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/Error_Handling_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html",
+      "title": "Error Handling Cheat Sheet",
+      "sha256": "14314923abd95f117192bd7fcae2d9c313b476229fd55f4db6caa5c82d2d9dd1",
+      "chunks": [
+        {
+          "id": "owasp-error-fix",
+          "anchor": "objective",
+          "section": "Objective",
+          "role": "remediation",
+          "lines": [
+            57,
+            57
+          ],
+          "aliases": [
+            "debug error messages stack trace 오류 응답 디버그 정보 노출"
+          ]
+        }
+      ]
+    },
+    "Cross_Site_Scripting_Prevention": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "sha256": "e4bbeced6010bb9029061910e97f01f4391cb8b89d1a0f31a390ca5a00a5e9a8",
+      "chunks": [
+        {
+          "id": "owasp-xss-definition",
+          "anchor": "introduction",
+          "section": "Introduction",
+          "role": "definition",
+          "lines": [
+            5,
+            9
+          ],
+          "aliases": [
+            "XSS cross site scripting 교차 사이트 스크립팅 출력 인코딩"
+          ]
+        }
+      ]
+    },
+    "Authorization": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/Authorization_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "title": "Authorization Cheat Sheet",
+      "sha256": "fb8b6e5c60ed783025beefb5049142fd9da02d01f5c95de18a19d26479737975",
+      "chunks": [
+        {
+          "id": "owasp-authz-fix",
+          "anchor": "validate-the-permissions-on-every-request",
+          "section": "Recommendations › Validate the Permissions on Every Request",
+          "role": "remediation",
+          "lines": [
+            41,
+            41
+          ],
+          "aliases": [
+            "authorization access control IDOR 접근 권한 인가"
+          ]
+        },
+        {
+          "id": "owasp-authz-caution",
+          "role": "caution",
+          "lines": [
+            5,
+            5
+          ],
+          "section": "Introduction",
+          "anchor": "introduction",
+          "aliases": [
+            "IDOR 인증 인가 계정 권한 구분"
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "repo": "wstg",
+      "path": "document/4-Web_Application_Security_Testing/06-Session_Management/02-Cookies_Attributes.md",
+      "url": "https://wstg.owasp.org/latest/4-Web_Application_Security_Testing/06-Session_Management/02-Cookies_Attributes/",
+      "title": "Cookies Attributes",
+      "sha256": "e94a46b77a45af61ec83c3647ab8fa7de0642660dc613ec46bb3326067e566da",
+      "chunks": [
+        {
+          "id": "wstg-cookie-retest",
+          "anchor": "how-to-test",
+          "section": "How to Test",
+          "role": "verification",
+          "lines": [
+            32,
+            32
+          ]
+        },
+        {
+          "id": "wstg-httponly-caution",
+          "anchor": "httponly-attribute",
+          "section": "How to Test › HttpOnly Attribute",
+          "role": "caution",
+          "lines": [
+            42,
+            44
+          ]
+        },
+        {
+          "id": "wstg-samesite-caution",
+          "anchor": "samesite-attribute",
+          "section": "How to Test › SameSite Attribute",
+          "role": "caution",
+          "lines": [
+            75,
+            81
+          ]
+        },
+        {
+          "id": "wstg-samesite-none-caution",
+          "anchor": "none-value",
+          "section": "How to Test › SameSite Attribute › None Value",
+          "role": "caution",
+          "lines": [
+            97,
+            97
+          ]
+        }
+      ]
+    },
+    "cors": {
+      "repo": "wstg",
+      "path": "document/4-Web_Application_Security_Testing/11-Client-side/07-Cross_Origin_Resource_Sharing.md",
+      "url": "https://wstg.owasp.org/latest/4-Web_Application_Security_Testing/11-Client-side/07-Cross_Origin_Resource_Sharing/",
+      "title": "Cross Origin Resource Sharing",
+      "sha256": "9ea0b4504e24bc643183ea0d6eb84535d4fd90d9f9904b2917c6baf11e75bad2",
+      "chunks": [
+        {
+          "id": "wstg-cors-retest",
+          "anchor": "wildcard-access-control-allow-origin",
+          "section": "How to Test › Wildcard Access-Control-Allow-Origin",
+          "role": "verification",
+          "lines": [
+            65,
+            65
+          ]
+        }
+      ]
+    },
+    "hsts-test": {
+      "repo": "wstg",
+      "path": "document/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management/07-HTTP_Strict_Transport_Security.md",
+      "url": "https://wstg.owasp.org/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management/07-HTTP_Strict_Transport_Security/",
+      "title": "HTTP Strict Transport Security",
+      "sha256": "34e59b0de5718997651618150ea0e257a140df057fee4e599a57e9ea37704335",
+      "chunks": [
+        {
+          "id": "wstg-hsts-retest",
+          "anchor": "how-to-test",
+          "section": "How to Test › HTTPS response headers",
+          "role": "verification",
+          "lines": [
+            25,
+            25
+          ]
+        },
+        {
+          "id": "wstg-hsts-http-caution",
+          "anchor": "how-to-test",
+          "section": "How to Test › HTTP-to-HTTPS redirect",
+          "role": "caution",
+          "lines": [
+            50,
+            50
+          ]
+        },
+        {
+          "id": "wstg-hsts-fix",
+          "anchor": "remediation",
+          "section": "Remediation › HTTPS response policy",
+          "role": "remediation",
+          "lines": [
+            69,
+            71
+          ]
+        },
+        {
+          "id": "wstg-mixed-retest",
+          "anchor": "how-to-test",
+          "section": "How to Test › Mixed content",
+          "role": "verification",
+          "lines": [
+            52,
+            52
+          ]
+        },
+        {
+          "id": "wstg-mixed-caution",
+          "anchor": "remediation",
+          "section": "Remediation › Mixed content",
+          "role": "caution",
+          "lines": [
+            73,
+            73
+          ]
+        }
+      ]
+    },
+    "errortest": {
+      "repo": "wstg",
+      "path": "document/4-Web_Application_Security_Testing/08-Error_Handling/01-Improper_Error_Handling.md",
+      "url": "https://wstg.owasp.org/latest/4-Web_Application_Security_Testing/08-Error_Handling/01-Improper_Error_Handling/",
+      "title": "Improper Error Handling",
+      "sha256": "2605fb0c73c5a558859bf324488664cb1a857958a2749497cf204d44537fabb2",
+      "chunks": [
+        {
+          "id": "wstg-error-retest",
+          "anchor": "test-objectives",
+          "section": "Test Objectives",
+          "role": "verification",
+          "lines": [
+            31,
+            33
+          ]
+        },
+        {
+          "id": "wstg-error-caution",
+          "anchor": "how-to-test",
+          "section": "How to Test › Response interpretation",
+          "role": "caution",
+          "lines": [
+            72,
+            72
+          ]
+        }
+      ]
+    },
+    "server-test": {
+      "repo": "wstg",
+      "path": "document/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server.md",
+      "url": "https://wstg.owasp.org/latest/4-Web_Application_Security_Testing/01-Information_Gathering/02-Fingerprint_Web_Server/",
+      "title": "Fingerprint Web Server",
+      "sha256": "5f1677ef5c39ff16ffc5df1595a02bf36c73ba4b0378c5c632691bee71fd873d",
+      "chunks": [
+        {
+          "id": "wstg-server-retest",
+          "anchor": "banner-grabbing",
+          "section": "How to Test › Banner Grabbing",
+          "role": "verification",
+          "lines": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "wstg-server-caution",
+          "anchor": "remediation",
+          "section": "Remediation",
+          "role": "caution",
+          "lines": [
+            190,
+            194
+          ]
+        }
+      ]
+    },
+    "framework-test": {
+      "repo": "wstg",
+      "path": "document/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework.md",
+      "url": "https://wstg.owasp.org/latest/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework/",
+      "title": "Fingerprint Web Application Framework",
+      "sha256": "83b57200baac946c5eda57f6a1126f491c99110297ed7b60c5faf8e07ccc2f98",
+      "chunks": [
+        {
+          "id": "wstg-framework-retest",
+          "anchor": "http-headers",
+          "section": "How to Test › HTTP Headers",
+          "role": "verification",
+          "lines": [
+            31,
+            31
+          ]
+        },
+        {
+          "id": "wstg-framework-caution",
+          "anchor": "remediation",
+          "section": "Remediation",
+          "role": "caution",
+          "lines": [
+            260,
+            262
+          ]
+        }
+      ]
+    },
+    "idor": {
+      "repo": "wstg",
+      "path": "document/4-Web_Application_Security_Testing/05-Authorization/04-Insecure_Direct_Object_References.md",
+      "url": "https://wstg.owasp.org/latest/4-Web_Application_Security_Testing/05-Authorization/04-Insecure_Direct_Object_References/",
+      "title": "Insecure Direct Object References",
+      "sha256": "6649c1da7261cb72898c8846c81c862e8bb53088bed6047bfecd4b91ec9c79e5",
+      "chunks": [
+        {
+          "id": "wstg-idor-definition",
+          "anchor": "summary",
+          "section": "Summary",
+          "role": "definition",
+          "lines": [
+            9,
+            10
+          ],
+          "aliases": [
+            "IDOR object reference broken access control 객체 참조 권한 검사"
+          ]
+        },
+        {
+          "id": "wstg-idor-retest",
+          "anchor": "how-to-test",
+          "section": "How to Test › Distinct test accounts",
+          "role": "verification",
+          "lines": [
+            21,
+            21
+          ]
+        }
+      ]
+    },
+    "active-reflected": {
+      "repo": "wstg",
+      "path": "document/4-Web_Application_Security_Testing/07-Injection/01-Reflected_Cross_Site_Scripting.md",
+      "url": "https://wstg.owasp.org/latest/4-Web_Application_Security_Testing/07-Injection/01-Reflected_Cross_Site_Scripting/",
+      "title": "Reflected Cross Site Scripting",
+      "sha256": "0f9043cedf6ce0dd89ab2abf7a39f6743ee57a1f129b9c15a8659fa4602875cc",
+      "chunks": [
+        {
+          "id": "wstg-reflected-definition",
+          "role": "definition",
+          "lines": [
+            9,
+            9
+          ],
+          "section": "Summary",
+          "anchor": "summary",
+          "aliases": [
+            "XSS 반사형 스크립트 입력 검증"
+          ]
+        },
+        {
+          "id": "wstg-reflected-retest",
+          "role": "verification",
+          "lines": [
+            21,
+            22
+          ],
+          "section": "Test Objectives",
+          "anchor": "test-objectives",
+          "aliases": [
+            "XSS 재검사 인코딩"
+          ]
+        }
+      ]
+    },
+    "active-xss-prevention": {
+      "repo": "cheatsheets",
+      "path": "cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "title": "Cross Site Scripting Prevention Cheat Sheet",
+      "sha256": "e4bbeced6010bb9029061910e97f01f4391cb8b89d1a0f31a390ca5a00a5e9a8",
+      "chunks": [
+        {
+          "id": "owasp-xss-fix",
+          "role": "remediation",
+          "lines": [
+            33,
+            33
+          ],
+          "section": "XSS Defense Philosophy",
+          "anchor": "xss-defense-philosophy",
+          "aliases": [
+            "XSS 출력 인코딩 수정"
+          ]
+        },
+        {
+          "id": "owasp-xss-caution",
+          "role": "caution",
+          "lines": [
+            43,
+            43
+          ],
+          "section": "Output Encoding",
+          "anchor": "output-encoding",
+          "aliases": [
+            "XSS 출력 문맥 주의사항"
+          ]
+        }
+      ]
+    }
+  },
+  "bindings": {
+    "10035-1": {
+      "fact_codes": [
+        "hsts_header_missing"
+      ],
+      "source_ids": [
+        "zap-10035-1-summary",
+        "zap-10035-1-solution",
+        "owasp-hsts-definition",
+        "wstg-hsts-fix",
+        "wstg-hsts-retest",
+        "owasp-hsts-caution"
+      ]
+    },
+    "10035-2": {
+      "fact_codes": [
+        "hsts_max_age_zero"
+      ],
+      "source_ids": [
+        "zap-10035-2-summary",
+        "zap-10035-2-solution",
+        "owasp-hsts-definition",
+        "wstg-hsts-fix",
+        "wstg-hsts-retest",
+        "owasp-hsts-caution"
+      ]
+    },
+    "10035-3": {
+      "fact_codes": [
+        "hsts_duplicate_header"
+      ],
+      "source_ids": [
+        "zap-10035-3-summary",
+        "zap-10035-3-solution",
+        "owasp-hsts-definition",
+        "wstg-hsts-fix",
+        "wstg-hsts-retest",
+        "owasp-hsts-caution"
+      ]
+    },
+    "10035-4": {
+      "fact_codes": [
+        "hsts_header_on_plain_http"
+      ],
+      "source_ids": [
+        "zap-10035-4-summary",
+        "zap-10035-4-solution",
+        "owasp-hsts-definition",
+        "wstg-hsts-fix",
+        "wstg-hsts-retest",
+        "wstg-hsts-http-caution"
+      ]
+    },
+    "10035-5": {
+      "fact_codes": [
+        "hsts_max_age_missing"
+      ],
+      "source_ids": [
+        "zap-10035-5-summary",
+        "zap-10035-5-solution",
+        "owasp-hsts-definition",
+        "wstg-hsts-fix",
+        "wstg-hsts-retest",
+        "owasp-hsts-caution"
+      ]
+    },
+    "10035-6": {
+      "fact_codes": [
+        "hsts_delivered_by_meta"
+      ],
+      "source_ids": [
+        "zap-10035-6-summary",
+        "zap-10035-6-solution",
+        "owasp-hsts-definition",
+        "wstg-hsts-fix",
+        "wstg-hsts-retest",
+        "owasp-hsts-caution"
+      ]
+    },
+    "10035-7": {
+      "fact_codes": [
+        "hsts_max_age_malformed"
+      ],
+      "source_ids": [
+        "zap-10035-7-summary",
+        "zap-10035-7-solution",
+        "owasp-hsts-definition",
+        "wstg-hsts-fix",
+        "wstg-hsts-retest",
+        "owasp-hsts-caution"
+      ]
+    },
+    "10035-8": {
+      "fact_codes": [
+        "hsts_policy_malformed"
+      ],
+      "source_ids": [
+        "zap-10035-8-summary",
+        "zap-10035-8-solution",
+        "owasp-hsts-definition",
+        "wstg-hsts-fix",
+        "wstg-hsts-retest",
+        "owasp-hsts-caution"
+      ]
+    },
+    "10038-1": {
+      "fact_codes": [
+        "csp_header_missing"
+      ],
+      "source_ids": [
+        "zap-10038-1-summary",
+        "zap-10038-1-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-report-test",
+        "owasp-csp-defense-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10038-2": {
+      "fact_codes": [
+        "csp_obsolete_header"
+      ],
+      "source_ids": [
+        "zap-10038-2-summary",
+        "zap-10038-2-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-defense-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10038-3": {
+      "fact_codes": [
+        "csp_report_only_header_observed"
+      ],
+      "source_ids": [
+        "zap-10038-3-summary",
+        "zap-10038-3-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-report-test",
+        "owasp-csp-defense-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-1": {
+      "fact_codes": [
+        "csp_obsolete_x_content_security_policy"
+      ],
+      "source_ids": [
+        "zap-10055-1-summary",
+        "zap-10055-1-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-defense-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-2": {
+      "fact_codes": [
+        "csp_obsolete_x_webkit_csp"
+      ],
+      "source_ids": [
+        "zap-10055-2-summary",
+        "zap-10055-2-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-defense-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-3": {
+      "fact_codes": [
+        "csp_notices"
+      ],
+      "source_ids": [
+        "zap-10055-3-summary",
+        "owasp-csp-permissive-caution",
+        "zap-har-retest",
+        "zap-10055-3-solution",
+        "owasp-csp-header-fix"
+      ]
+    },
+    "10055-4": {
+      "fact_codes": [
+        "csp_wildcard_source"
+      ],
+      "source_ids": [
+        "zap-10055-4-summary",
+        "zap-10055-4-solution",
+        "owasp-csp-strict-fix",
+        "owasp-csp-permissive-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-5": {
+      "fact_codes": [
+        "csp_script_src_unsafe_inline"
+      ],
+      "source_ids": [
+        "zap-10055-5-summary",
+        "zap-10055-5-solution",
+        "owasp-csp-inline-fix",
+        "owasp-csp-defense-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-6": {
+      "fact_codes": [
+        "csp_style_src_unsafe_inline"
+      ],
+      "source_ids": [
+        "zap-10055-6-summary",
+        "zap-10055-6-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-permissive-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-7": {
+      "fact_codes": [
+        "csp_script_src_unsafe_hashes"
+      ],
+      "source_ids": [
+        "zap-10055-7-summary",
+        "zap-10055-7-solution",
+        "owasp-csp-inline-fix",
+        "owasp-csp-defense-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-8": {
+      "fact_codes": [
+        "csp_style_src_unsafe_hashes"
+      ],
+      "source_ids": [
+        "zap-10055-8-summary",
+        "zap-10055-8-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-permissive-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-9": {
+      "fact_codes": [
+        "csp_policy_contains_non_ascii"
+      ],
+      "source_ids": [
+        "zap-10055-9-summary",
+        "zap-10055-9-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-permissive-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-10": {
+      "fact_codes": [
+        "csp_script_src_unsafe_eval"
+      ],
+      "source_ids": [
+        "zap-10055-10-summary",
+        "zap-10055-10-solution",
+        "owasp-csp-strict-fix",
+        "owasp-csp-eval-definition",
+        "owasp-csp-defense-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-11": {
+      "fact_codes": [
+        "csp_meta_disallowed_directive"
+      ],
+      "source_ids": [
+        "zap-10055-11-summary",
+        "zap-10055-11-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-meta-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-12": {
+      "fact_codes": [
+        "csp_header_meta_overlap"
+      ],
+      "source_ids": [
+        "zap-10055-12-summary",
+        "zap-10055-12-solution",
+        "owasp-csp-header-fix",
+        "owasp-csp-meta-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10055-13": {
+      "fact_codes": [
+        "csp_directive_without_fallback_missing"
+      ],
+      "source_ids": [
+        "zap-10055-13-summary",
+        "zap-10055-13-solution",
+        "owasp-csp-framing-fix",
+        "owasp-csp-ancestors-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10020-1": {
+      "fact_codes": [
+        "framing_protection_header_missing"
+      ],
+      "source_ids": [
+        "zap-10020-1-summary",
+        "zap-10020-1-solution",
+        "owasp-clickjacking-definition",
+        "owasp-csp-framing-fix",
+        "owasp-xfo-fix",
+        "owasp-xfo-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10020-2": {
+      "fact_codes": [
+        "x_frame_options_duplicate_header"
+      ],
+      "source_ids": [
+        "zap-10020-2-summary",
+        "zap-10020-2-solution",
+        "owasp-clickjacking-definition",
+        "owasp-csp-framing-fix",
+        "owasp-xfo-fix",
+        "owasp-xfo-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10020-3": {
+      "fact_codes": [
+        "x_frame_options_delivered_by_meta"
+      ],
+      "source_ids": [
+        "zap-10020-3-summary",
+        "zap-10020-3-solution",
+        "owasp-clickjacking-definition",
+        "owasp-csp-framing-fix",
+        "owasp-xfo-fix",
+        "owasp-xfo-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10020-4": {
+      "fact_codes": [
+        "x_frame_options_value_malformed"
+      ],
+      "source_ids": [
+        "zap-10020-4-summary",
+        "zap-10020-4-solution",
+        "owasp-clickjacking-definition",
+        "owasp-csp-framing-fix",
+        "owasp-xfo-fix",
+        "owasp-xfo-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10019-1": {
+      "fact_codes": [
+        "content_type_header_missing"
+      ],
+      "source_ids": [
+        "zap-10019-1-summary",
+        "zap-10019-1-solution",
+        "owasp-content-type-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10019-2": {
+      "fact_codes": [
+        "content_type_header_empty"
+      ],
+      "source_ids": [
+        "zap-10019-2-summary",
+        "zap-10019-2-solution",
+        "owasp-content-type-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10021": {
+      "fact_codes": [
+        "x_content_type_options_nosniff_missing"
+      ],
+      "source_ids": [
+        "zap-10021-summary",
+        "zap-10021-solution",
+        "owasp-mime-fix",
+        "owasp-content-type-caution",
+        "zap-har-retest"
+      ]
+    },
+    "10011": {
+      "fact_codes": [
+        "https_cookie_secure_attribute_missing"
+      ],
+      "source_ids": [
+        "zap-10011-summary",
+        "zap-10011-solution",
+        "owasp-cookie-secure-fix",
+        "owasp-cookie-secure-caution",
+        "wstg-cookie-retest"
+      ]
+    },
+    "10010": {
+      "fact_codes": [
+        "cookie_httponly_attribute_missing"
+      ],
+      "source_ids": [
+        "zap-10010-summary",
+        "owasp-cookie-httponly-fix",
+        "wstg-httponly-caution",
+        "wstg-cookie-retest"
+      ]
+    },
+    "10054-1": {
+      "fact_codes": [
+        "cookie_samesite_attribute_missing"
+      ],
+      "source_ids": [
+        "zap-10054-1-summary",
+        "owasp-cookie-samesite-fix",
+        "wstg-samesite-caution",
+        "wstg-cookie-retest"
+      ]
+    },
+    "10054-2": {
+      "fact_codes": [
+        "cookie_samesite_none_observed"
+      ],
+      "source_ids": [
+        "zap-10054-2-summary",
+        "owasp-cookie-samesite-fix",
+        "wstg-samesite-none-caution",
+        "wstg-cookie-retest"
+      ]
+    },
+    "10054-3": {
+      "fact_codes": [
+        "cookie_samesite_attribute_invalid"
+      ],
+      "source_ids": [
+        "zap-10054-3-summary",
+        "owasp-cookie-samesite-fix",
+        "wstg-samesite-caution",
+        "wstg-cookie-retest"
+      ]
+    },
+    "10040": {
+      "fact_codes": [
+        "https_page_mixed_content_observed"
+      ],
+      "source_ids": [
+        "zap-10040-summary",
+        "zap-10040-solution",
+        "wstg-mixed-retest",
+        "wstg-mixed-caution"
+      ]
+    },
+    "10098": {
+      "fact_codes": [
+        "cross_origin_response_policy_observed"
+      ],
+      "source_ids": [
+        "zap-10098-summary",
+        "owasp-cors-fix",
+        "owasp-cors-caution",
+        "wstg-cors-retest"
+      ]
+    },
+    "10023": {
+      "fact_codes": [
+        "debug_error_response_candidate"
+      ],
+      "source_ids": [
+        "zap-10023-summary",
+        "zap-10023-solution",
+        "owasp-error-fix",
+        "wstg-error-retest",
+        "wstg-error-caution"
+      ]
+    },
+    "10036-1": {
+      "fact_codes": [
+        "server_header_technology_observed"
+      ],
+      "source_ids": [
+        "zap-10036-1-summary",
+        "zap-10036-1-solution",
+        "owasp-server-fix",
+        "wstg-server-retest",
+        "owasp-server-caution",
+        "wstg-server-caution"
+      ]
+    },
+    "10036-2": {
+      "fact_codes": [
+        "server_header_version_observed"
+      ],
+      "source_ids": [
+        "zap-10036-2-summary",
+        "zap-10036-2-solution",
+        "owasp-server-fix",
+        "wstg-server-retest",
+        "owasp-server-caution",
+        "wstg-server-caution"
+      ]
+    },
+    "10037": {
+      "fact_codes": [
+        "x_powered_by_header_observed"
+      ],
+      "source_ids": [
+        "zap-10037-summary",
+        "zap-10037-solution",
+        "owasp-poweredby-fix",
+        "wstg-framework-retest",
+        "owasp-poweredby-caution",
+        "wstg-framework-caution"
+      ]
+    }
+  },
+  "active_bindings": {
+    "SL-XSS-READ-01": {
+      "source_ids": [
+        "wstg-reflected-definition",
+        "wstg-reflected-retest",
+        "owasp-xss-fix",
+        "owasp-xss-caution"
+      ],
+      "fact_codes": [
+        "limited_read_only_reflected_xss_check",
+        "case_verification_state_must_be_read_separately"
+      ]
+    },
+    "SL-AUTHZ-READ-01": {
+      "source_ids": [
+        "wstg-idor-definition",
+        "wstg-idor-retest",
+        "owasp-authz-fix",
+        "owasp-authz-caution"
+      ],
+      "fact_codes": [
+        "two_account_read_access_comparison",
+        "case_verification_state_must_be_read_separately"
+      ]
+    }
+  }
+}
