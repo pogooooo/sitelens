@@ -1,0 +1,105 @@
+name: SiteLens checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked --python 3.12
+      - name: Run isolated tests and original regressions
+        run: |
+          .venv/bin/python -m unittest discover -s tests -v
+          .venv/bin/python tests/verify_regression.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install locked frontend dependencies
+        run: npm --prefix frontend ci
+      - name: Build app and standalone demo
+        run: |
+          npm --prefix frontend run build
+          npm --prefix frontend run demo
+      - name: Exercise comparisons, reports, session isolation and offline demo
+        run: |
+          export SITELENS_CHROME="$(command -v google-chrome)"
+          test -x "$SITELENS_CHROME"
+          node --experimental-strip-types --test tests/focus_checks.mjs
+          node tests/ui_demo.cjs
+          node tests/ui_review.cjs
+      - name: Save offline demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: SiteLens-offline-demo
+          path: frontend/demo-dist/SiteLens-demo.html
+          if-no-files-found: error
+  passive-zap:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked --python 3.12
+      - name: Check the pinned passive engine against synthetic HAR
+        run: |
+          export SITELENS_DATA="$RUNNER_TEMP/sitelens-passive"
+          docker build -f config/Dockerfile.zap -t sitelens-zap:2.17.0 .
+          .venv/bin/python -m sitelens.cli init-db
+          .venv/bin/python tests/verify_zap.py
+  official-sources:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked --python 3.12
+      - name: Collect approved public documents and replay the fixed cases
+        run: |
+          export SITELENS_DATA="$RUNNER_TEMP/sitelens-knowledge"
+          export SITELENS_KNOWLEDGE_DIR="$RUNNER_TEMP/sitelens-index"
+          .venv/bin/python -m sitelens.cli knowledge-build --lexical-only
+          .venv/bin/python tests/evaluate_evidence.py --out retrieval.json
+      - name: Save evaluation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SiteLens-evidence
+          path: retrieval.json
+          if-no-files-found: warn

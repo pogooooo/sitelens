@@ -17,6 +17,7 @@ from .workflow import CUSTOM
 class ReportInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
     format: Literal['json', 'markdown']
+    before: str | None = None
 
 
 def install(router):
@@ -57,7 +58,7 @@ def install(router):
     def create_report(run_id: str, payload: ReportInput):
         from .reports import build_report
         with connect(write=True) as db:
-            content = build_report(db, run_id, payload.format)
+            content = build_report(db, run_id, payload.format, before=payload.before)
             identifier = uuid4().hex
             db.execute('INSERT INTO reports VALUES(?,?,?,?,?)', (identifier, run_id, payload.format, content, now()))
         return {'id': identifier, 'format': payload.format, 'download_url': '/api/v1/reports/' + identifier}

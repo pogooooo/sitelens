@@ -4,6 +4,7 @@ import os
 import threading
 import time
 from contextlib import contextmanager
+from uuid import uuid4
 
 from cryptography.fernet import Fernet, InvalidToken
 
@@ -48,6 +49,7 @@ def claim():
             return None
         db.execute("UPDATE runs SET state='running',stage='starting',started_at=? WHERE id=?", (now(), row["id"]))
         db.execute("DELETE FROM queued_har WHERE run_id=?", (row["id"],))
+        event(db, row["id"], "started", "HAR 분석을 시작했습니다.")
         return row["id"], row["ciphertext"]
 
 
@@ -64,6 +66,20 @@ def recover_interrupted():
 
 
 def execute_run(run_id, analysis, image, container_factory=container, external_guard=None):
+    # A failed write rolls back before this separate transaction records the failure.
+    try:
+        return _execute_har(run_id, analysis, image, container_factory, external_guard)
+    except Exception as exc:
+        log.error("HAR 작업 %s 처리 실패 (%s)", run_id, type(exc).__name__)
+        with connect(write=True) as db:
+            changed = db.execute("""UPDATE runs SET state='failed',stage='finished',finished_at=?,
+                                    reason_code='RESULT_WRITE_FAILED' WHERE id=? AND state='running'""",
+                                 (now(), run_id)).rowcount
+            if changed:
+                event(db, run_id, 'failed', '결과를 처리하거나 저장하지 못했습니다. 새 작업으로 다시 시도하세요.')
+
+
+def _execute_har(run_id, analysis, image, container_factory, external_guard):
     def is_cancelled():
         with connect() as db:
             return db.execute("SELECT cancel_requested FROM runs WHERE id=?", (run_id,)).fetchone()[0]

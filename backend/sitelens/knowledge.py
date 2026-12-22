@@ -627,10 +627,11 @@ class KnowledgeStore:
         try:
             path, integrity = _active_index(self.path)
             manifest = self._manifest(path, _signature(path), integrity)
+            indexed_at = int(path.stat().st_mtime)
         except (KnowledgeIndexError, sqlite3.Error, OSError, TypeError, ValueError):
             return {"search_ready": False, "embedding_ready": False, "documents": 0, "chunks": 0, "snapshot": None}
         return {
-            "search_ready": True,
+            "search_ready": True, "indexed_at": indexed_at,
             "embedding_ready": manifest["model"] == MODEL_FINGERPRINT and model_available(self.model_dir),
             "documents": manifest["documents"],
             "chunks": manifest["chunks"],

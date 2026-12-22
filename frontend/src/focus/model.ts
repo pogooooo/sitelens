@@ -1,13 +1,13 @@
 export type Topic = 'sql' | 'xss' | 'access'
 export type Verdict = 'review' | 'unknown' | 'observed'
-export type Observation = { verdict: Verdict, location: string, title: string, detail: string }
+export type Observation = { scope?:string, statement?:string, verdict: Verdict, location: string, title: string, detail: string }
 export const byteLimit = 64 * 1024
-export const verdictLabels = { review: '검토 필요', unknown: '확인 불가', observed: '근거 확인' } as const
+export const verdictLabels = { review: '검토 필요', unknown: '확인 불가', observed: '관찰된 방식' } as const
 
 export const topics = {
   sql: {
     title: 'SQL 인젝션', question: 'DB 명령과 입력값을 분리했나요?',
-    input: 'Python 소스', accept: '.py', scope: 'SQLite 방식의 execute, executemany, executescript 호출을 읽습니다. 다른 파일의 함수나 실제 입력값의 흐름은 개발자가 확인해야 합니다.',
+    input: 'Python 소스', accept: '.py', scope: 'SQLite 방식만 지원합니다. 다른 드라이버나 ORM은 판정 대상에서 제외하세요. execute, executemany, executescript 호출을 읽습니다. 다른 파일의 함수나 실제 입력값의 흐름은 개발자가 확인해야 합니다.',
     url: 'https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html',
     sample: 'def find_title(db, title):\n    db.execute(f"SELECT id FROM books WHERE title = \'{title}\'")\n\ndef find_title_bound(db, title):\n    db.execute("SELECT id FROM books WHERE title = ?", (title,))\n',
   },

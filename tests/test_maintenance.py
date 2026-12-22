@@ -235,6 +235,24 @@ class Maintenance(unittest.TestCase):
             self.assertEqual(1, connection.execute("SELECT count(*) FROM test_resources").fetchone()[0])
             self.assertEqual([], connection.execute("PRAGMA foreign_key_check").fetchall())
 
+    def test_retention_protects_recent_and_unfinished_reviews(self):
+        with self.connection() as db:
+            for identifier, status, stamp in [('expired', 'resolved', self.old),
+                                               ('fixed', 'resolved', self.recent),
+                                               ('active', 'working', self.old)]:
+                self.run_row(db, identifier)
+                db.execute("INSERT INTO evidence VALUES(?,0,'{}')", (identifier,))
+                db.execute("INSERT INTO findings(id,run_id,entry_index,plugin_id,alert_ref,severity,confidence,message_id,parameter_tag) "
+                           "VALUES(?,?,0,'rule','alert','low','high','msg','tag')", (identifier, identifier))
+                db.execute("INSERT INTO issue_events(project_id,finding_id,issue_key,status,assignee,note,actor_id,created_at) "
+                           "VALUES('project',?,?,?,'','checked','tester',?)", (identifier, identifier, status, stamp))
+        plan = maintenance.retention_cleanup(data_dir=self.data, now=self.now)
+        result = maintenance.retention_cleanup(data_dir=self.data, now=self.now, dry_run=False)
+        self.assertEqual(plan["counts"], result["counts"])
+        self.assertEqual(1, result["counts"]["issue_events"])
+        with self.connection() as db:
+            self.assertEqual({"fixed", "active"}, {row[0] for row in db.execute("SELECT finding_id FROM issue_events")})
+
     def test_retention_unknown_reference_rolls_back_all_deletions(self):
         with self.connection() as connection:
             self.run_row(connection, "old")

@@ -1,0 +1,202 @@
+{
+  "dataset_sha256": "5bcf740ddf62c32e2cd0859220287790c8813a1dbdaa4e4bc9d3d6a634656fd2",
+  "cases": [
+    [
+      "hsts_meta",
+      "Can an HTML meta tag reliably deliver the HSTS policy?",
+      [
+        "zap-10035-6-",
+        "owasp-hsts-",
+        "wstg-hsts-"
+      ],
+      []
+    ],
+    [
+      "hsts_disabled",
+      "Strict-Transport-Security max-age=0 disables the policy",
+      [
+        "zap-10035-2-",
+        "owasp-hsts-",
+        "wstg-hsts-"
+      ],
+      []
+    ],
+    [
+      "hsts_http",
+      "HTTP 응답에 붙은 HSTS 헤더의 한계가 궁금합니다",
+      [
+        "zap-10035-4-",
+        "wstg-hsts-http-caution",
+        "owasp-hsts-caution"
+      ],
+      [
+        "caution"
+      ]
+    ],
+    [
+      "duplicate_xfo",
+      "What happens when multiple X-Frame-Options headers are sent?",
+      [
+        "zap-10020-2-",
+        "owasp-xfo-caution",
+        "owasp-xfo-fix"
+      ],
+      []
+    ],
+    [
+      "csp_meta",
+      "CSP를 meta 태그로 전달할 때의 제약을 설명해 주세요",
+      [
+        "owasp-csp-meta-caution",
+        "owasp-csp-ancestors-caution"
+      ],
+      [
+        "caution"
+      ]
+    ],
+    [
+      "csp_obsolete",
+      "X-WebKit-CSP is obsolete; which warning explains this header?",
+      [
+        "zap-10055-2-",
+        "zap-10038-2-"
+      ],
+      []
+    ],
+    [
+      "samesite_invalid",
+      "A cookie has SameSite=Banana instead of an accepted attribute value",
+      [
+        "zap-10054-3-",
+        "owasp-cookie-samesite-",
+        "wstg-samesite-"
+      ],
+      []
+    ],
+    [
+      "cookie_recheck",
+      "쿠키 보안 속성을 수정한 후 다시 확인하는 절차",
+      [
+        "wstg-cookie-retest"
+      ],
+      [
+        "verification"
+      ]
+    ],
+    [
+      "authz_limit",
+      "권한 검사를 할 때 추측하기 어려운 문서 번호만으로 보호하면 안 되는 이유",
+      [
+        "owasp-authz-caution",
+        "wstg-idor-definition",
+        "owasp-authz-fix"
+      ],
+      []
+    ],
+    [
+      "authz_recheck",
+      "IDOR testing: verify access using two different accounts",
+      [
+        "wstg-idor-retest"
+      ],
+      [
+        "verification"
+      ]
+    ],
+    [
+      "xss_limit",
+      "Does CSP eliminate the need for context-aware XSS output encoding?",
+      [
+        "owasp-xss-caution",
+        "owasp-xss-fix",
+        "owasp-csp-defense-caution"
+      ],
+      []
+    ],
+    [
+      "cors_recheck",
+      "CORS 설정을 고친 뒤 허용되지 않은 Origin으로 다시 확인하는 방법",
+      [
+        "wstg-cors-retest"
+      ],
+      [
+        "verification"
+      ]
+    ],
+    [
+      "error_recheck",
+      "오류 처리에서 스택 트레이스가 없어졌는지 재검사",
+      [
+        "wstg-error-retest"
+      ],
+      [
+        "verification"
+      ]
+    ],
+    [
+      "framework_recheck",
+      "프레임워크 버전 노출을 수정하고 재검사하려면?",
+      [
+        "wstg-framework-retest"
+      ],
+      [
+        "verification"
+      ]
+    ],
+    [
+      "mime_difference",
+      "Content-Type MIME 선언과 nosniff 옵션은 어떻게 다른가요?",
+      [
+        "owasp-mime-",
+        "zap-10019-",
+        "zap-10021-",
+        "owasp-content-type-"
+      ],
+      []
+    ],
+    [
+      "mixed_recheck",
+      "혼합 콘텐츠를 제거한 뒤 확인해야 하는 항목",
+      [
+        "wstg-mixed-retest"
+      ],
+      [
+        "verification"
+      ]
+    ]
+  ],
+  "negatives": [
+    [
+      "food_recipe",
+      "cookie dough should chill overnight before baking"
+    ],
+    [
+      "sports",
+      "서버의 서브 득점과 리시브 성공률"
+    ],
+    [
+      "finance",
+      "주식 종목 수익률 비교와 투자 비중"
+    ],
+    [
+      "everyday",
+      "캐시백 신용카드 할인 금액 계산"
+    ],
+    [
+      "unsupported_crypto",
+      "How do I rotate Kubernetes etcd envelope encryption keys?"
+    ],
+    [
+      "unsupported_binary",
+      "ARM64 binary heap exploitation and allocator internals"
+    ],
+    [
+      "unknown_rule",
+      "Please explain ZAP alert 54321-99"
+    ],
+    [
+      "corrupted_rule",
+      "What does alert 10011-not-a-variant mean?"
+    ]
+  ]
+}

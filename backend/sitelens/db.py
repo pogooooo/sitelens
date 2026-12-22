@@ -93,6 +93,15 @@ CREATE INDEX IF NOT EXISTS pending_explanations ON explanations(created_at,id) W
 """
 
 WORKFLOW_SCHEMA = """
+CREATE TABLE IF NOT EXISTS issue_events (
+    id INTEGER PRIMARY KEY,
+    project_id TEXT NOT NULL REFERENCES projects(id),
+    finding_id TEXT NOT NULL REFERENCES findings(id),
+    issue_key TEXT NOT NULL, status TEXT NOT NULL, assignee TEXT NOT NULL, due TEXT, note TEXT NOT NULL,
+    actor_id TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS issue_timeline ON issue_events(project_id,issue_key,id DESC);
+
 CREATE TABLE IF NOT EXISTS scan_key_requests (
  user_id TEXT PRIMARY KEY REFERENCES users(id), requested_at TEXT NOT NULL, handled_at TEXT
 );
@@ -191,7 +200,7 @@ CREATE TABLE IF NOT EXISTS ai_worker_status (
 """
 
 ADDED_COLUMNS = {
-    'projects': {'owner_id': 'TEXT', 'revision': 'INTEGER NOT NULL DEFAULT 1', 'scope_paths': "TEXT NOT NULL DEFAULT '[\"/\"]'",
+    'projects': {'alias': "TEXT NOT NULL DEFAULT ''", 'archived': 'INTEGER NOT NULL DEFAULT 0', 'owner_id': 'TEXT', 'revision': 'INTEGER NOT NULL DEFAULT 1', 'scope_paths': "TEXT NOT NULL DEFAULT '[\"/\"]'",
                  'is_example': 'INTEGER NOT NULL DEFAULT 0', 'reviewed_environment': 'TEXT', 'start_mode': 'TEXT'},
     'runs': {'kind': "TEXT NOT NULL DEFAULT 'har'", 'plan_id': 'TEXT', 'baseline_run_id': 'TEXT', 'requested_by': 'TEXT'},
     'findings': {'case_id': 'TEXT', 'verification': 'TEXT'},

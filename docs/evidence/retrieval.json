@@ -1,0 +1,1914 @@
+{
+  "scope": "Existing curated questions and passive citation readiness. No human or provider scores.",
+  "dataset_sha256": "5bcf740ddf62c32e2cd0859220287790c8813a1dbdaa4e4bc9d3d6a634656fd2",
+  "snapshot": "8733dfd729e658da073efa31823cc8b6cdcf981813fa44d48238c6530c3b1085",
+  "engine": "4e99a3d520c7997a718a7ac7052dcf660944897f49a76d0fe7e7b0ccd7fa91a4",
+  "summary": {
+    "documents": 60,
+    "passages": 138,
+    "modes": [
+      "lexical"
+    ],
+    "rules": 14,
+    "variants": 42,
+    "ready": 168,
+    "checked": 168,
+    "wrong_engine_rejected": true,
+    "positives": 16,
+    "top1": 14,
+    "hit6": 16,
+    "negatives": 8,
+    "negative_false_hits": 0
+  },
+  "cases": [
+    {
+      "case": "hsts_meta",
+      "rank": 1,
+      "ids": [
+        "owasp-hsts-definition",
+        "zap-10035-6-solution",
+        "zap-10035-6-summary",
+        "wstg-hsts-fix",
+        "zap-10035-1-solution",
+        "zap-10035-2-solution"
+      ]
+    },
+    {
+      "case": "hsts_disabled",
+      "rank": 5,
+      "ids": [
+        "zap-10035-7-solution",
+        "zap-10035-5-solution",
+        "zap-10035-5-summary",
+        "zap-10035-7-summary",
+        "wstg-hsts-fix",
+        "zap-10035-1-solution"
+      ]
+    },
+    {
+      "case": "hsts_http",
+      "rank": 1,
+      "ids": [
+        "wstg-hsts-http-caution",
+        "owasp-hsts-caution"
+      ]
+    },
+    {
+      "case": "duplicate_xfo",
+      "rank": 1,
+      "ids": [
+        "owasp-xfo-fix",
+        "zap-10020-2-solution",
+        "zap-10020-2-summary",
+        "owasp-xfo-caution",
+        "owasp-clickjacking-definition",
+        "zap-10020-1-summary"
+      ]
+    },
+    {
+      "case": "csp_meta",
+      "rank": 1,
+      "ids": [
+        "owasp-csp-meta-caution",
+        "owasp-csp-ancestors-caution",
+        "owasp-csp-permissive-caution",
+        "owasp-csp-defense-caution"
+      ]
+    },
+    {
+      "case": "csp_obsolete",
+      "rank": 1,
+      "ids": [
+        "zap-10038-2-summary",
+        "zap-10038-2-solution",
+        "zap-10055-2-solution",
+        "zap-10055-2-summary",
+        "zap-10038-1-solution",
+        "zap-10038-3-solution"
+      ]
+    },
+    {
+      "case": "samesite_invalid",
+      "rank": 2,
+      "ids": [
+        "zap-10054-1-summary",
+        "zap-10054-3-summary",
+        "zap-10054-2-summary",
+        "wstg-samesite-none-caution",
+        "owasp-cookie-samesite-fix",
+        "wstg-samesite-caution"
+      ]
+    },
+    {
+      "case": "cookie_recheck",
+      "rank": 1,
+      "ids": [
+        "wstg-cookie-retest"
+      ]
+    },
+    {
+      "case": "authz_limit",
+      "rank": 1,
+      "ids": [
+        "owasp-authz-fix",
+        "owasp-authz-caution",
+        "wstg-idor-definition",
+        "wstg-idor-retest"
+      ]
+    },
+    {
+      "case": "authz_recheck",
+      "rank": 1,
+      "ids": [
+        "wstg-idor-retest"
+      ]
+    },
+    {
+      "case": "xss_limit",
+      "rank": 1,
+      "ids": [
+        "owasp-xss-caution",
+        "wstg-reflected-retest",
+        "owasp-xss-fix",
+        "wstg-reflected-definition",
+        "owasp-csp-eval-definition",
+        "zap-10038-2-summary"
+      ]
+    },
+    {
+      "case": "cors_recheck",
+      "rank": 1,
+      "ids": [
+        "wstg-cors-retest"
+      ]
+    },
+    {
+      "case": "error_recheck",
+      "rank": 1,
+      "ids": [
+        "wstg-error-retest"
+      ]
+    },
+    {
+      "case": "framework_recheck",
+      "rank": 1,
+      "ids": [
+        "wstg-framework-retest"
+      ]
+    },
+    {
+      "case": "mime_difference",
+      "rank": 1,
+      "ids": [
+        "owasp-mime-fix",
+        "owasp-content-type-caution",
+        "zap-10021-solution",
+        "zap-10021-summary",
+        "zap-har-retest"
+      ]
+    },
+    {
+      "case": "mixed_recheck",
+      "rank": 1,
+      "ids": [
+        "wstg-mixed-retest"
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "case": "food_recipe",
+      "ids": []
+    },
+    {
+      "case": "sports",
+      "ids": []
+    },
+    {
+      "case": "finance",
+      "ids": []
+    },
+    {
+      "case": "everyday",
+      "ids": []
+    },
+    {
+      "case": "unsupported_crypto",
+      "ids": []
+    },
+    {
+      "case": "unsupported_binary",
+      "ids": []
+    },
+    {
+      "case": "unknown_rule",
+      "ids": []
+    },
+    {
+      "case": "corrupted_rule",
+      "ids": []
+    }
+  ],
+  "evidence": [
+    {
+      "variant": "10035-1",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10035-1-summary"
+      ]
+    },
+    {
+      "variant": "10035-1",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-fix",
+        "zap-10035-1-solution",
+        "zap-10035-1-summary",
+        "owasp-hsts-caution"
+      ]
+    },
+    {
+      "variant": "10035-1",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-retest",
+        "zap-10035-1-summary"
+      ]
+    },
+    {
+      "variant": "10035-1",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-hsts-caution",
+        "zap-10035-1-summary"
+      ]
+    },
+    {
+      "variant": "10035-2",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10035-2-summary"
+      ]
+    },
+    {
+      "variant": "10035-2",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-fix",
+        "zap-10035-2-solution",
+        "zap-10035-2-summary",
+        "owasp-hsts-caution"
+      ]
+    },
+    {
+      "variant": "10035-2",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-retest",
+        "zap-10035-2-summary"
+      ]
+    },
+    {
+      "variant": "10035-2",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-hsts-caution",
+        "zap-10035-2-summary"
+      ]
+    },
+    {
+      "variant": "10035-3",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10035-3-summary"
+      ]
+    },
+    {
+      "variant": "10035-3",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-fix",
+        "zap-10035-3-solution",
+        "zap-10035-3-summary",
+        "owasp-hsts-caution"
+      ]
+    },
+    {
+      "variant": "10035-3",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-retest",
+        "zap-10035-3-summary"
+      ]
+    },
+    {
+      "variant": "10035-3",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-hsts-caution",
+        "zap-10035-3-summary"
+      ]
+    },
+    {
+      "variant": "10035-4",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10035-4-summary"
+      ]
+    },
+    {
+      "variant": "10035-4",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-fix",
+        "zap-10035-4-solution",
+        "zap-10035-4-summary",
+        "wstg-hsts-http-caution"
+      ]
+    },
+    {
+      "variant": "10035-4",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-retest",
+        "zap-10035-4-summary"
+      ]
+    },
+    {
+      "variant": "10035-4",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-http-caution",
+        "zap-10035-4-summary"
+      ]
+    },
+    {
+      "variant": "10035-5",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10035-5-summary"
+      ]
+    },
+    {
+      "variant": "10035-5",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-fix",
+        "zap-10035-5-solution",
+        "zap-10035-5-summary",
+        "owasp-hsts-caution"
+      ]
+    },
+    {
+      "variant": "10035-5",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-retest",
+        "zap-10035-5-summary"
+      ]
+    },
+    {
+      "variant": "10035-5",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-hsts-caution",
+        "zap-10035-5-summary"
+      ]
+    },
+    {
+      "variant": "10035-6",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10035-6-summary"
+      ]
+    },
+    {
+      "variant": "10035-6",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-fix",
+        "zap-10035-6-solution",
+        "zap-10035-6-summary",
+        "owasp-hsts-caution"
+      ]
+    },
+    {
+      "variant": "10035-6",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-retest",
+        "zap-10035-6-summary"
+      ]
+    },
+    {
+      "variant": "10035-6",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-hsts-caution",
+        "zap-10035-6-summary"
+      ]
+    },
+    {
+      "variant": "10035-7",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10035-7-summary"
+      ]
+    },
+    {
+      "variant": "10035-7",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-fix",
+        "zap-10035-7-solution",
+        "zap-10035-7-summary",
+        "owasp-hsts-caution"
+      ]
+    },
+    {
+      "variant": "10035-7",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-retest",
+        "zap-10035-7-summary"
+      ]
+    },
+    {
+      "variant": "10035-7",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-hsts-caution",
+        "zap-10035-7-summary"
+      ]
+    },
+    {
+      "variant": "10035-8",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10035-8-summary"
+      ]
+    },
+    {
+      "variant": "10035-8",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-fix",
+        "zap-10035-8-solution",
+        "zap-10035-8-summary",
+        "owasp-hsts-caution"
+      ]
+    },
+    {
+      "variant": "10035-8",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-hsts-retest",
+        "zap-10035-8-summary"
+      ]
+    },
+    {
+      "variant": "10035-8",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-hsts-caution",
+        "zap-10035-8-summary"
+      ]
+    },
+    {
+      "variant": "10038-1",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10038-1-summary"
+      ]
+    },
+    {
+      "variant": "10038-1",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-header-fix",
+        "zap-10038-1-summary",
+        "owasp-csp-defense-caution"
+      ]
+    },
+    {
+      "variant": "10038-1",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10038-1-summary"
+      ]
+    },
+    {
+      "variant": "10038-1",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-defense-caution",
+        "zap-10038-1-summary"
+      ]
+    },
+    {
+      "variant": "10038-2",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10038-2-summary"
+      ]
+    },
+    {
+      "variant": "10038-2",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-header-fix",
+        "zap-10038-2-summary",
+        "owasp-csp-defense-caution"
+      ]
+    },
+    {
+      "variant": "10038-2",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10038-2-summary"
+      ]
+    },
+    {
+      "variant": "10038-2",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-defense-caution",
+        "zap-10038-2-summary"
+      ]
+    },
+    {
+      "variant": "10038-3",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10038-3-summary"
+      ]
+    },
+    {
+      "variant": "10038-3",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-header-fix",
+        "zap-10038-3-summary",
+        "owasp-csp-defense-caution",
+        "owasp-csp-report-test"
+      ]
+    },
+    {
+      "variant": "10038-3",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "owasp-csp-report-test",
+        "zap-10038-3-summary"
+      ]
+    },
+    {
+      "variant": "10038-3",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-defense-caution",
+        "zap-10038-3-summary"
+      ]
+    },
+    {
+      "variant": "10055-1",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-1-summary"
+      ]
+    },
+    {
+      "variant": "10055-1",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-header-fix",
+        "zap-10055-1-summary",
+        "owasp-csp-defense-caution"
+      ]
+    },
+    {
+      "variant": "10055-1",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-1-summary"
+      ]
+    },
+    {
+      "variant": "10055-1",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-defense-caution",
+        "zap-10055-1-summary"
+      ]
+    },
+    {
+      "variant": "10055-10",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-10-summary"
+      ]
+    },
+    {
+      "variant": "10055-10",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-strict-fix",
+        "zap-10055-10-summary",
+        "owasp-csp-eval-definition",
+        "owasp-csp-defense-caution"
+      ]
+    },
+    {
+      "variant": "10055-10",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-10-summary"
+      ]
+    },
+    {
+      "variant": "10055-10",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-defense-caution",
+        "zap-10055-10-summary"
+      ]
+    },
+    {
+      "variant": "10055-11",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-11-summary"
+      ]
+    },
+    {
+      "variant": "10055-11",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-header-fix",
+        "zap-10055-11-summary",
+        "owasp-csp-meta-caution"
+      ]
+    },
+    {
+      "variant": "10055-11",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-11-summary"
+      ]
+    },
+    {
+      "variant": "10055-11",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-meta-caution",
+        "zap-10055-11-summary"
+      ]
+    },
+    {
+      "variant": "10055-12",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-12-summary"
+      ]
+    },
+    {
+      "variant": "10055-12",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-header-fix",
+        "zap-10055-12-summary",
+        "owasp-csp-meta-caution"
+      ]
+    },
+    {
+      "variant": "10055-12",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-12-summary"
+      ]
+    },
+    {
+      "variant": "10055-12",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-meta-caution",
+        "zap-10055-12-summary"
+      ]
+    },
+    {
+      "variant": "10055-13",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-13-summary"
+      ]
+    },
+    {
+      "variant": "10055-13",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-framing-fix",
+        "zap-10055-13-summary",
+        "owasp-csp-ancestors-caution"
+      ]
+    },
+    {
+      "variant": "10055-13",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-13-summary"
+      ]
+    },
+    {
+      "variant": "10055-13",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-ancestors-caution",
+        "zap-10055-13-summary"
+      ]
+    },
+    {
+      "variant": "10055-2",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-2-summary"
+      ]
+    },
+    {
+      "variant": "10055-2",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-header-fix",
+        "zap-10055-2-summary",
+        "owasp-csp-defense-caution"
+      ]
+    },
+    {
+      "variant": "10055-2",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-2-summary"
+      ]
+    },
+    {
+      "variant": "10055-2",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-defense-caution",
+        "zap-10055-2-summary"
+      ]
+    },
+    {
+      "variant": "10055-3",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-3-summary"
+      ]
+    },
+    {
+      "variant": "10055-3",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-3-solution",
+        "owasp-csp-header-fix",
+        "zap-10055-3-summary"
+      ]
+    },
+    {
+      "variant": "10055-3",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-3-summary",
+        "owasp-csp-header-fix"
+      ]
+    },
+    {
+      "variant": "10055-3",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-permissive-caution",
+        "zap-10055-3-summary"
+      ]
+    },
+    {
+      "variant": "10055-4",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-4-summary"
+      ]
+    },
+    {
+      "variant": "10055-4",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-strict-fix",
+        "zap-10055-4-summary",
+        "owasp-csp-permissive-caution"
+      ]
+    },
+    {
+      "variant": "10055-4",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-4-summary"
+      ]
+    },
+    {
+      "variant": "10055-4",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-permissive-caution",
+        "zap-10055-4-summary"
+      ]
+    },
+    {
+      "variant": "10055-5",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-5-summary"
+      ]
+    },
+    {
+      "variant": "10055-5",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-inline-fix",
+        "zap-10055-5-summary",
+        "owasp-csp-defense-caution"
+      ]
+    },
+    {
+      "variant": "10055-5",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-5-summary"
+      ]
+    },
+    {
+      "variant": "10055-5",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-defense-caution",
+        "zap-10055-5-summary"
+      ]
+    },
+    {
+      "variant": "10055-6",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-6-summary"
+      ]
+    },
+    {
+      "variant": "10055-6",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-6-solution",
+        "owasp-csp-header-fix",
+        "zap-10055-6-summary"
+      ]
+    },
+    {
+      "variant": "10055-6",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-6-summary"
+      ]
+    },
+    {
+      "variant": "10055-6",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-permissive-caution",
+        "zap-10055-6-summary"
+      ]
+    },
+    {
+      "variant": "10055-7",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-7-summary"
+      ]
+    },
+    {
+      "variant": "10055-7",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-inline-fix",
+        "zap-10055-7-summary",
+        "owasp-csp-defense-caution"
+      ]
+    },
+    {
+      "variant": "10055-7",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-7-summary"
+      ]
+    },
+    {
+      "variant": "10055-7",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-defense-caution",
+        "zap-10055-7-summary"
+      ]
+    },
+    {
+      "variant": "10055-8",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-8-summary"
+      ]
+    },
+    {
+      "variant": "10055-8",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-8-solution",
+        "owasp-csp-header-fix",
+        "zap-10055-8-summary"
+      ]
+    },
+    {
+      "variant": "10055-8",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-8-summary"
+      ]
+    },
+    {
+      "variant": "10055-8",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-permissive-caution",
+        "zap-10055-8-summary"
+      ]
+    },
+    {
+      "variant": "10055-9",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-9-summary"
+      ]
+    },
+    {
+      "variant": "10055-9",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10055-9-solution",
+        "zap-10055-9-summary",
+        "owasp-csp-permissive-caution"
+      ]
+    },
+    {
+      "variant": "10055-9",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10055-9-summary"
+      ]
+    },
+    {
+      "variant": "10055-9",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-permissive-caution",
+        "zap-10055-9-summary"
+      ]
+    },
+    {
+      "variant": "10020-1",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10020-1-summary"
+      ]
+    },
+    {
+      "variant": "10020-1",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-framing-fix",
+        "zap-10020-1-solution",
+        "zap-10020-1-summary",
+        "owasp-xfo-caution"
+      ]
+    },
+    {
+      "variant": "10020-1",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10020-1-summary"
+      ]
+    },
+    {
+      "variant": "10020-1",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-xfo-caution",
+        "zap-10020-1-summary"
+      ]
+    },
+    {
+      "variant": "10020-2",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10020-2-summary"
+      ]
+    },
+    {
+      "variant": "10020-2",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10020-2-solution",
+        "owasp-csp-framing-fix",
+        "zap-10020-2-summary",
+        "owasp-xfo-caution"
+      ]
+    },
+    {
+      "variant": "10020-2",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10020-2-summary"
+      ]
+    },
+    {
+      "variant": "10020-2",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-xfo-caution",
+        "zap-10020-2-summary"
+      ]
+    },
+    {
+      "variant": "10020-3",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10020-3-summary"
+      ]
+    },
+    {
+      "variant": "10020-3",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-framing-fix",
+        "zap-10020-3-solution",
+        "zap-10020-3-summary",
+        "owasp-xfo-caution"
+      ]
+    },
+    {
+      "variant": "10020-3",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10020-3-summary"
+      ]
+    },
+    {
+      "variant": "10020-3",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-xfo-caution",
+        "zap-10020-3-summary"
+      ]
+    },
+    {
+      "variant": "10020-4",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10020-4-summary"
+      ]
+    },
+    {
+      "variant": "10020-4",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-csp-framing-fix",
+        "zap-10020-4-solution",
+        "zap-10020-4-summary",
+        "owasp-xfo-caution"
+      ]
+    },
+    {
+      "variant": "10020-4",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10020-4-summary"
+      ]
+    },
+    {
+      "variant": "10020-4",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-xfo-caution",
+        "zap-10020-4-summary"
+      ]
+    },
+    {
+      "variant": "10019-1",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10019-1-summary"
+      ]
+    },
+    {
+      "variant": "10019-1",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10019-1-solution",
+        "zap-10019-1-summary",
+        "owasp-content-type-caution"
+      ]
+    },
+    {
+      "variant": "10019-1",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10019-1-summary"
+      ]
+    },
+    {
+      "variant": "10019-1",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-content-type-caution",
+        "zap-10019-1-summary"
+      ]
+    },
+    {
+      "variant": "10019-2",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10019-2-summary"
+      ]
+    },
+    {
+      "variant": "10019-2",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10019-2-solution",
+        "zap-10019-2-summary",
+        "owasp-content-type-caution"
+      ]
+    },
+    {
+      "variant": "10019-2",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10019-2-summary"
+      ]
+    },
+    {
+      "variant": "10019-2",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-content-type-caution",
+        "zap-10019-2-summary"
+      ]
+    },
+    {
+      "variant": "10021",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10021-summary"
+      ]
+    },
+    {
+      "variant": "10021",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10021-solution",
+        "zap-10021-summary",
+        "owasp-content-type-caution"
+      ]
+    },
+    {
+      "variant": "10021",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-har-retest",
+        "zap-10021-summary"
+      ]
+    },
+    {
+      "variant": "10021",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-content-type-caution",
+        "zap-10021-summary"
+      ]
+    },
+    {
+      "variant": "10011",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10011-summary"
+      ]
+    },
+    {
+      "variant": "10011",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-cookie-secure-fix",
+        "zap-10011-summary",
+        "owasp-cookie-secure-caution"
+      ]
+    },
+    {
+      "variant": "10011",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-cookie-retest",
+        "zap-10011-summary"
+      ]
+    },
+    {
+      "variant": "10011",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-cookie-secure-caution",
+        "zap-10011-summary"
+      ]
+    },
+    {
+      "variant": "10010",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10010-summary"
+      ]
+    },
+    {
+      "variant": "10010",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-cookie-httponly-fix",
+        "zap-10010-summary",
+        "wstg-httponly-caution"
+      ]
+    },
+    {
+      "variant": "10010",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-cookie-retest",
+        "zap-10010-summary"
+      ]
+    },
+    {
+      "variant": "10010",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-httponly-caution",
+        "zap-10010-summary"
+      ]
+    },
+    {
+      "variant": "10054-1",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10054-1-summary"
+      ]
+    },
+    {
+      "variant": "10054-1",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-cookie-samesite-fix",
+        "zap-10054-1-summary",
+        "wstg-samesite-caution"
+      ]
+    },
+    {
+      "variant": "10054-1",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-cookie-retest",
+        "zap-10054-1-summary",
+        "wstg-samesite-caution"
+      ]
+    },
+    {
+      "variant": "10054-1",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-samesite-caution",
+        "zap-10054-1-summary"
+      ]
+    },
+    {
+      "variant": "10054-2",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10054-2-summary"
+      ]
+    },
+    {
+      "variant": "10054-2",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-cookie-samesite-fix",
+        "zap-10054-2-summary",
+        "wstg-samesite-none-caution"
+      ]
+    },
+    {
+      "variant": "10054-2",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-cookie-retest",
+        "zap-10054-2-summary",
+        "wstg-samesite-none-caution"
+      ]
+    },
+    {
+      "variant": "10054-2",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-samesite-none-caution",
+        "zap-10054-2-summary"
+      ]
+    },
+    {
+      "variant": "10054-3",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10054-3-summary"
+      ]
+    },
+    {
+      "variant": "10054-3",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-cookie-samesite-fix",
+        "zap-10054-3-summary",
+        "wstg-samesite-caution"
+      ]
+    },
+    {
+      "variant": "10054-3",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-cookie-retest",
+        "zap-10054-3-summary",
+        "wstg-samesite-caution"
+      ]
+    },
+    {
+      "variant": "10054-3",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-samesite-caution",
+        "zap-10054-3-summary"
+      ]
+    },
+    {
+      "variant": "10040",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10040-summary"
+      ]
+    },
+    {
+      "variant": "10040",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10040-solution",
+        "zap-10040-summary",
+        "wstg-mixed-caution"
+      ]
+    },
+    {
+      "variant": "10040",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-mixed-retest",
+        "zap-10040-summary"
+      ]
+    },
+    {
+      "variant": "10040",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-mixed-caution",
+        "zap-10040-summary"
+      ]
+    },
+    {
+      "variant": "10098",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10098-summary"
+      ]
+    },
+    {
+      "variant": "10098",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-cors-fix",
+        "zap-10098-summary",
+        "owasp-cors-caution"
+      ]
+    },
+    {
+      "variant": "10098",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-cors-retest",
+        "zap-10098-summary"
+      ]
+    },
+    {
+      "variant": "10098",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-cors-caution",
+        "zap-10098-summary"
+      ]
+    },
+    {
+      "variant": "10023",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10023-summary"
+      ]
+    },
+    {
+      "variant": "10023",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-error-fix",
+        "zap-10023-solution",
+        "zap-10023-summary"
+      ]
+    },
+    {
+      "variant": "10023",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-error-retest",
+        "zap-10023-summary",
+        "wstg-error-caution"
+      ]
+    },
+    {
+      "variant": "10023",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-error-caution",
+        "zap-10023-summary"
+      ]
+    },
+    {
+      "variant": "10036-1",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10036-1-summary"
+      ]
+    },
+    {
+      "variant": "10036-1",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-server-fix",
+        "zap-10036-1-summary",
+        "wstg-server-caution"
+      ]
+    },
+    {
+      "variant": "10036-1",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-server-retest",
+        "zap-10036-1-summary"
+      ]
+    },
+    {
+      "variant": "10036-1",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-server-caution",
+        "zap-10036-1-summary"
+      ]
+    },
+    {
+      "variant": "10036-2",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10036-2-summary"
+      ]
+    },
+    {
+      "variant": "10036-2",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-server-fix",
+        "zap-10036-2-summary",
+        "wstg-server-caution"
+      ]
+    },
+    {
+      "variant": "10036-2",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-server-retest",
+        "zap-10036-2-summary"
+      ]
+    },
+    {
+      "variant": "10036-2",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-server-caution",
+        "zap-10036-2-summary"
+      ]
+    },
+    {
+      "variant": "10037",
+      "intent": "explain",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "zap-10037-summary"
+      ]
+    },
+    {
+      "variant": "10037",
+      "intent": "remediate",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "owasp-poweredby-fix",
+        "zap-10037-summary",
+        "wstg-framework-caution"
+      ]
+    },
+    {
+      "variant": "10037",
+      "intent": "retest",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-framework-retest",
+        "zap-10037-summary"
+      ]
+    },
+    {
+      "variant": "10037",
+      "intent": "cautions",
+      "ready": true,
+      "reason": null,
+      "ids": [
+        "wstg-framework-caution",
+        "zap-10037-summary"
+      ]
+    }
+  ]
+}

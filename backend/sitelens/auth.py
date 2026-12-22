@@ -256,7 +256,16 @@ def install(router):
 
     @router.get('/session')
     def current(request: Request):
-        return session_view(principal(request))
+        user = principal(request)
+        token = request.cookies[COOKIE]
+        operator = user['id'] == 'local-admin'
+        table = 'operator_sessions' if operator else 'member_sessions'
+        key = operator_verifier(token) if operator else verifier(token)
+        with connect() as db:
+            record = db.execute(f'SELECT expires_at FROM {table} WHERE verifier=?', (key,)).fetchone()
+        if not record:
+            raise ApiError(401, 'LOGIN_REQUIRED', '로그인해 주세요.')
+        return dict(session_view(user), session_expires_at=record[0])
 
     @router.delete('/session', status_code=204)
     def logout(request: Request, response: Response):

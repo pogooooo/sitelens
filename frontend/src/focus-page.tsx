@@ -1,5 +1,7 @@
+import {compareObservations, forExport} from './focus/delta'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { useFocusDraft, type ReviewReport } from './focus/drafts'
+import { roles, inspectAccess, parseAccessRecords, type Role } from './focus/access'
 import { AccessTable, readRows } from './focus/access-table'
 import { GrantLink } from './grant-link'
 import { Link, Navigate, useParams } from 'react-router-dom'
@@ -13,12 +15,12 @@ import { byteLimit, isTopic, topics, verdictLabels, type Observation, type Topic
 const ids: Topic[] = ['sql', 'xss', 'access']
 const icons = { sql: Database, xss: Braces, access: UsersRound }
 const priority: Verdict[] = ['review', 'unknown', 'observed']
-const styles = { review: 'status-partial', unknown: 'neutral', observed: 'green' }
+const styles = { review: 'status-partial', unknown: 'neutral', observed: 'neutral' }
 
-async function inspectSource(topic: Topic, source: string, filename?: string) {
+async function inspectSource(topic: Topic, source: string, filename?: string, selected?: Role[]) {
   if (topic === 'sql') return (await import('./focus/sql')).inspectSql(source)
   if (topic === 'xss') return (await import('./focus/xss')).inspectXss(source, filename)
-  return (await import('./focus/access')).inspectAccess(source)
+  return inspectAccess(source, selected)
 }
 
 function describe(counts: Counts) {
@@ -26,11 +28,12 @@ function describe(counts: Counts) {
 }
 
 function ExampleSuite({ topic }: { topic: Topic }) {
-  const { session } = useWorkspace()
+  const { session, checkGrant } = useWorkspace()
   const action = useAction()
   const [results, setResults] = useState<{ matches: boolean, actual: Counts }[]>()
   const cases = controlCases[topic]
   async function check() {
+    await checkGrant()
     return Promise.all(cases.map(async item => {
       const actual: Counts = {}
       for (const row of await inspectSource(topic, item.source)) actual[row.verdict] = (actual[row.verdict] ?? 0) + 1
@@ -70,9 +73,11 @@ function Results({ report, stale, onLine }: { report: ReviewReport, stale: boole
   const groups = priority.map(verdict => ({ verdict, items: report.observations.filter(row => row.verdict === verdict) }))
   const rows = groups.filter(group => filter === 'all' || group.verdict === filter).flatMap(group => group.items)
   function download() {
+    if (stale) return
     const text = JSON.stringify({ topic: topics[report.topic].title, source: report.example ? '내장 예시' : '사용자 자료',
       name: exportName.trim(), original_filename: report.filename || null, checked_at: report.checkedAt,
-      scope: topics[report.topic].scope, reference: topics[report.topic].url, observations: report.observations }, null, 2)
+      roles: report.selected, submitted: report.submitted, included: report.included,
+      scope: topics[report.topic].scope, reference: topics[report.topic].url, observations: report.observations.map(forExport) }, null, 2)
     const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
     const a = document.createElement('a')
     a.href = url
@@ -83,13 +88,15 @@ function Results({ report, stale, onLine }: { report: ReviewReport, stale: boole
   }
   return <section className="card padded" aria-label="집중 점검 결과">
     <div className="card-heading"><h2>{report.example ? '예시 점검 결과' : '내 자료 점검 결과'}</h2>
-      <button className="button secondary" onClick={download}><Download size={15} />결과 파일 내려받기</button></div>
-    {stale && <Notice>이전 입력 기준 결과입니다. 새 입력을 점검하면 갱신됩니다.</Notice>}
+      <button className="button secondary" onClick={download} disabled={stale}><Download size={15} />결과 파일 내려받기</button></div>
+    {stale && <Notice>이전 입력 기준 결과입니다. 다시 점검한 뒤 내려받으세요.</Notice>}
     <p className="muted">{new Date(report.checkedAt).toLocaleString('ko-KR')} · {report.filename || (report.example ? '내장 예시' : '직접 입력')} · 계속 보관하려면 결과 파일을 내려받으세요.</p>
+    {report.topic==='access' && <div className="review-count">제출 {report.submitted}건 · 대상 역할 {report.selected?.length}종 · 포함 {report.included}건 · 기록 누락 {report.observations.length-(report.included??0)}건 · 미확인 {report.observations.filter(o=>o.verdict==='unknown').length}건 (누락 포함)</div>}
+    {report.topic==='sql' && <p>SQLite 작성 방식만 관찰했습니다. 실행 오류 가능성과 문자열 조립 검토를 구분해 확인하세요.</p>}
     <label>저장할 결과 이름 <input value={exportName} onChange={e => setExportName(e.target.value)} maxLength={80} /></label>
     {!report.observations.length ? <p className="focus-note">{report.topic === 'xss'
       ? '코드를 읽었습니다. 지원하는 HTML 삽입·텍스트 대입 위치는 0개입니다. 일반 JSX 텍스트 출력은 이 집계에 포함되지 않습니다.'
-      : '자료를 읽었습니다. 이 자료에서 지원하는 점검 위치는 0개입니다.'}</p> : <>
+      : '지원하는 SQLite 호출 0개 · 다른 라이브러리 및 별도 함수의 내부는 확인할 수 없습니다.'}</p> : <>
       <div className="actions focus-filters" role="group" aria-label="판정 필터">
         <button className="button secondary" aria-pressed={filter === 'all'} onClick={() => { setFilter('all'); setPage(0) }}>전체 {report.observations.length}</button>
         {groups.map(({ verdict, items }) => <button key={verdict} className="button secondary" aria-pressed={filter === verdict}
@@ -110,11 +117,31 @@ function Results({ report, stale, onLine }: { report: ReviewReport, stale: boole
   </section>
 }
 
+function Delta({before,after}:{before:ReviewReport,after:ReviewReport}) {
+  if (before.checkedAt===after.checkedAt) return <Notice>기준을 저장했습니다. 같은 자료를 수정하고 다시 점검하세요.</Notice>
+  if (before.filename !== after.filename || before.example!==after.example ||
+      before.selected?.join()!==after.selected?.join()) return <Notice>파일 이름, 예시 여부 또는 역할 범위가 다릅니다. 비교를 보류합니다.</Notice>
+  const changed = compareObservations(before,after)
+  return <div className="review-copy">
+    <h3>기준 대비 달라진 관찰 항목 {changed.length}개</h3>
+    <p>{after.topic==='access'?'자료·작업·역할별 판정을 대조합니다.':'함수와 문장, 코드 위치를 비교합니다. 코드 내용은 현재 탭에서만 표시합니다.'} 이전에만 관찰된 항목도 수정 여부를 확인하세요.</p>
+    {(!before.observations.length || !after.observations.length) && <Notice>한쪽에서 지원하는 위치를 찾지 못했습니다. 수정 판단을 보류하세요.</Notice>}
+    {changed.length>0 && <div className="diff-list">{changed.map((row,i)=><details key={i} className="coverage-details">
+      <summary>{row.kind} · {row.label} · {row.previous?.location||'없음'} → {row.current?.location||'없음'}</summary>
+      {row.previous && <pre>− {row.previous.statement || row.previous.title}</pre>}
+      {row.current && <pre>+ {row.current.statement || row.current.title}</pre>}
+    </details>)}</div>}
+  </div>
+}
 function Review({ topic }: { topic: Topic }) {
-  const { session } = useWorkspace()
+  const { session, checkGrant } = useWorkspace()
   const config = topics[topic]
   const [draft, update] = useFocusDraft(topic)
   const { source, filename, example, report } = draft
+  const allRoles = Object.keys(roles) as Role[]
+  const selected = topic==='access' ? draft.selected ?? allRoles : undefined
+  const stale = !!report && (source !== report.sourceText || filename !== report.filename || example !== report.example ||
+    selected?.join()!==report.selected?.join())
   const editor = useRef<HTMLTextAreaElement>(null)
   const rows = topic === 'access' ? readRows(source) : null
   const table = topic === 'access' && !draft.jsonMode && rows !== null
@@ -134,7 +161,9 @@ function Review({ topic }: { topic: Topic }) {
   const resultHeading = useRef<HTMLDivElement>(null)
   function replace(text: string, name = '', sample = false) {
     revision.current++
-    update({ source: text, filename: name, example: sample })
+    if (sample) {
+      update({ undo:draft.undo ?? draft,source:text,filename:name,example:true,report:undefined,baseline:undefined,selected:undefined,jsonMode:false })
+    } else update({source:text,filename:name,example:false})
     setError(''); setBusy(false)
   }
   useEffect(() => () => { revision.current++ }, [])
@@ -153,7 +182,7 @@ function Review({ topic }: { topic: Topic }) {
       if (!text.trim()) throw new Error('빈 파일입니다.')
       if (topic === 'sql') (await import('./focus/sql')).parseSqlSource(text)
       else if (topic === 'xss') (await import('./focus/xss')).parseXssSource(text, file.name)
-      else (await import('./focus/access')).parseAccessRecords(text)
+      else parseAccessRecords(text)
       if (ticket === revision.current) replace(text, file.name)
     } catch (failure) {
       if (ticket === revision.current) {
@@ -167,9 +196,12 @@ function Review({ topic }: { topic: Topic }) {
     setError(''); setBusy(true)
     try {
       if (new TextEncoder().encode(source).length > byteLimit) throw new Error('입력 자료는 64 KiB 이하여야 합니다.')
-      const observations = await inspectSource(topic, source, filename)
+      await checkGrant()
+      if (ticket!==revision.current) return
+      const observations = await inspectSource(topic, source, filename, selected)
       if (ticket === revision.current) {
-        update({ report: { topic, example, observations, filename, sourceText: source, checkedAt: new Date().toISOString() } })
+        update({ report: { topic, example, observations, selected, submitted:rows?.length,
+          included:rows?.filter(row=>selected?.includes(row.role as Role)).length, filename, sourceText: source, checkedAt: new Date().toISOString() } })
         requestAnimationFrame(() => resultHeading.current?.focus())
       }
     } catch (failure) {
@@ -190,9 +222,21 @@ function Review({ topic }: { topic: Topic }) {
       </details>}
       {example && topic === 'sql' && <div className="sample-pair"><div><strong>문제 가능성이 있는 작성법</strong><p>검색어를 명령문에 직접 합칩니다.</p><code>{config.sample.split('\n')[1].trim()}</code></div>
         <div><strong>입력값을 분리한 작성법</strong><p>명령과 검색어를 따로 전달합니다.</p><code>{config.sample.split('\n').at(-2)?.trim()}</code></div></div>}
+      {topic==='sql' && <small>지원 범위 · Python SQLite. 다른 드라이버와 ORM 호출은 직접 확인하세요.</small>}
+      {selected && <fieldset><legend>점검 대상 역할</legend>
+        <small>모든 자료와 작업에 적용합니다. 체크를 해제하면 해당 역할의 기록과 누락을 집계에서 제외합니다.</small>
+        <div className="actions">{allRoles.map(role=><label key={role} className="checkbox">
+          <input type="checkbox" checked={selected.includes(role)} disabled={busy || selected.length===1 && selected.includes(role)}
+            onChange={()=>{revision.current++;update({selected:allRoles.filter(k=>k===role?!selected.includes(k):selected.includes(k))})}}/>
+          {roles[role]}{!selected.includes(role) && ' · 해당 없음'}</label>)}</div></fieldset>}
       {!table && <label htmlFor="focus-source">{config.input}</label>}
       <div className="actions">
         <button className="button secondary" onClick={() => replace(config.sample, '', true)}>예시 불러오기</button>
+        {draft.undo && <button className="button secondary" onClick={()=>{
+          revision.current++
+          update({source:'',filename:'',example:false,report:undefined,selected:undefined,baseline:undefined,jsonMode:false,...draft.undo,undo:undefined})
+          setBusy(false);setError('')
+        }}>예시 전으로 되돌리기</button>}
         <label className="button secondary focus-file">내 파일 열기<input type="file" aria-label="내 파일 열기" accept={config.accept} onChange={readFile} /></label>
         {filename && <span className="focus-filename">{filename}</span>}
       </div>
@@ -204,11 +248,22 @@ function Review({ topic }: { topic: Topic }) {
       <small>같은 탭에서는 입력과 직전 결과가 유지됩니다. 새로고침하거나 로그아웃하면 지워집니다. 파일은 UTF-8, 최대 64 KiB입니다.</small>
       {error && <Notice error>{error}</Notice>}
       {!session.scan_authorized && <Notice>검사 권한이 필요합니다. <GrantLink /></Notice>}
+      {stale && <p className="review-count">입력이 변경됐습니다. 아래 버튼으로 다시 점검하세요.</p>}
       <button className="button primary" disabled={busy || !source.trim() || !session.scan_authorized} onClick={inspect}>
         {busy ? '자료 읽는 중…' : '이 자료 점검하기'} <ArrowRight size={16} /></button>
     </section>
     {report && <div ref={resultHeading} tabIndex={-1}><Results key={report.checkedAt} report={report}
-      stale={source !== report.sourceText || filename !== report.filename || example !== report.example} onLine={showLine} /></div>}
+      stale={stale} onLine={showLine} />
+      <section className="card padded review-copy">
+        <h2>수정 전후 비교</h2><p>이 탭에서만 주제별 기준 한 개를 유지합니다. 같은 파일을 열거나 기존 입력을 수정한 뒤 다시 점검하세요.</p>
+        <div className="actions">
+          <button className="button secondary" disabled={stale || busy || draft.baseline===report} onClick={()=>update({baseline:report})}>
+            {draft.baseline?'현재 결과로 기준 교체':'현재 결과를 기준으로 저장'}</button>
+          {draft.baseline && <button className="button secondary" onClick={()=>update({baseline:undefined})}>기준 지우기</button>}
+        </div>
+        {draft.baseline && <p>기준 · {new Date(draft.baseline.checkedAt).toLocaleString('ko-KR')}</p>}
+        {!stale && draft.baseline && <Delta before={draft.baseline} after={report}/>}
+      </section></div>}
     <ExampleSuite topic={topic} />
   </>
 }

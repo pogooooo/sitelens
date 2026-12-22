@@ -63,3 +63,101 @@ test('ambiguous or malformed evidence is rejected', () => {
   }
   assert.throws(() => inspectAccess('{'))
 })
+
+test('named bindings and unrelated methods never get a silent pass', () => {
+  const results=inspectSql([
+    'job.execute("batch")',
+    'db.execute("SELECT :book_id")',
+    'db.execute("SELECT :book_id", {"other": 1})',
+    'db.execute("SELECT :book_id, :book_id", {"book_id": 1})',
+    'db.execute("SELECT :book_id", params)',
+    'db.execute("SELECT %s", [x])',
+    'db.execute("SELECT ?", values)',
+  ].join('\n'))
+  assert.deepEqual(results.map(row=>row.verdict),['unknown','review','review','observed','unknown','unknown','unknown'])
+})
+test('only included roles contribute to expected and missing evidence',()=>{
+  const source=JSON.stringify([{resource:'doc',action:'open',role:'owner',expected:'allow',observed:'allow'},
+    {resource:'doc',action:'open',role:'admin',expected:'deny',observed:'allow'}])
+  const rows=inspectAccess(source,['owner','peer'])
+  assert.deepEqual(rows.map(row=>row.verdict),['observed','unknown'])
+  assert.equal(rows[1].title,'다른 회원 기록 없음')
+})
+test('only selected entries leave the browser, with original indices and digest',async()=>{
+  const { inspectFile, packageHar }=await import('../frontend/src/har-file.ts')
+  const {createHash}=await import('node:crypto')
+  const entries=['https://example.test/excluded','file:///excluded','http://localhost:5173/a?q=1','http://127.0.0.1:5173/a','http://localhost:5173/excluded']
+    .map(url=>({request:{url}}))
+  const body=JSON.stringify({log:{version:'1.2',creator:{name:'excluded'},entries}})
+  const file=await inspectFile(new File([body],'local.har'))
+  const selected=packageHar(file,['http://localhost:5173','http://127.0.0.1:5173'],'/a',true,'memo')
+  assert.equal(selected.includes('excluded'),false)
+  const choice=JSON.parse(selected).log._sitelens
+  assert.deepEqual(choice.indices,[3,4])
+  assert.equal(choice.total,5)
+  assert.equal(choice.invalid,1)
+  assert.equal(choice.original_sha256,createHash('sha256').update(body).digest('hex'))
+  assert.throws(()=>packageHar(file,[],null,false,''),/선택/)
+  await assert.rejects(inspectFile(new File(['{}'],'invalid.har')),/HAR/)
+})
+
+import { readFileSync } from 'node:fs'
+import { compareObservations, forExport } from '../frontend/src/focus/delta.ts'
+import { readLock, readAdvisories, packageKey, exampleLock, exampleReport } from '../frontend/src/inventory-model.ts'
+
+const sqlReport = code => ({topic:'sql',observations:inspectSql(code)})
+test('same number of calls in a changed order shows both moves', () => {
+  const a='db.execute("SELECT 1")',b='db.execute("SELECT 2")'
+  assert.deepEqual(compareObservations(sqlReport(a+'\n'+b),sqlReport(b+'\n'+a)).map(d=>d.kind),['위치 이동','위치 이동'])
+})
+test('same call with a different adjacent binding is a change, omitted from exports', () => {
+  const report=x=>sqlReport('def helper(db):\n    q = "SELECT '+x+'"\n    db.execute(q)')
+  const after=report('private_marker')
+  assert.deepEqual(compareObservations(report('123'),after).map(d=>d.kind),['코드 변경'])
+  assert.equal(after.observations[0].scope,'helper')
+  assert.doesNotMatch(JSON.stringify(after.observations.map(forExport)),/private_marker|helper|statement/)
+})
+test('duplicate statements do not imply a certain relocation', () => {
+  const code='db.execute("SELECT 1")\ndb.execute("SELECT 1")'
+  assert.deepEqual(compareObservations(sqlReport(code),sqlReport('\n'+code)).map(d=>d.kind),['비교 보류','비교 보류'])
+})
+test('JS output changes are compared within the same function', () => {
+  const report=name=>({topic:'xss',observations:inspectXss('function view(){label.textContent='+name+'}')})
+  assert.deepEqual(compareObservations(report('a'),report('b')).map(d=>d.kind),['코드 변경'])
+})
+test('the two repository lock files are readable without a registry', () => {
+  for(const [p,eco] of [['frontend/package-lock.json','npm'],['uv.lock','PyPI']]){
+    const packages=readLock(readFileSync(new URL('../'+p,import.meta.url),'utf8'))
+    assert(packages.length>5)
+    assert(packages.every(p=>p.eco===eco))
+    assert.equal(packages.length,new Set(packages.map(packageKey)).size)
+  }
+})
+test('npm nested duplicate, alias, link, ecosystem and version handling', () => {
+  const lock=readLock(JSON.stringify({lockfileVersion:2,packages:{
+    'node_modules/@org/one':{version:'1.1'},'node_modules/m/node_modules/@org/one':{version:'1.1'},
+    'node_modules/x':{link:true},'node_modules/other':{name:'original',version:'1'}
+  }}))
+  assert.equal(lock.length,2)
+  assert(lock.some(p=>p.name==='original'))
+  const pkg=readLock(exampleLock)[0], {alerts, inspected}=readAdvisories(exampleReport)
+  assert.equal(alerts.length,1)
+  assert(inspected.has(packageKey(pkg)))
+  assert(!inspected.has(packageKey({...pkg,eco:'PyPI'})))
+  assert(!inspected.has(packageKey({...pkg,version:'1.0.1'})))
+})
+test('PyPI names normalized, skipped records excluded, aliases and fix versions preserved', () => {
+  const [p]=readLock('version = 1\r\n[[package]]\r\nname = "A_B"\r\nversion = "1"')
+  const {alerts,inspected}=readAdvisories(JSON.stringify({dependencies:[
+    {name:'a.b',version:'1',vulns:[{id:'TEST',aliases:['CVE-2099-9999'],fix_versions:['2']}]},
+    {name:'other',version:'1',skip_reason:'missing'}
+  ]}))
+  assert.equal(inspected.size,1)
+  assert(inspected.has(packageKey(p)))
+  assert.equal(alerts[0].cve,'CVE-2099-9999')
+  assert.equal(alerts[0].fix,'2')
+})
+test('unsupported lock and malformed advisory inputs cannot appear as an all clear', () => {
+  for(const s of ['{}','version = 2','{"lockfileVersion":1}'])assert.throws(()=>readLock(s))
+  for(const s of ['{}','{"dependencies":[{}]}','{"results":[{}]}'])assert.throws(()=>readAdvisories(s))
+})

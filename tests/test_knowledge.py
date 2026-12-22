@@ -62,6 +62,7 @@ class KnowledgePublication(unittest.TestCase):
         self.assertEqual(first["snapshot"], second["snapshot"])
         self.assertNotEqual(first_artifact, second_artifact)
         self.assertEqual(first["snapshot"], self.store.status()["snapshot"])
+        self.assertEqual(int(second_artifact.stat().st_mtime), self.store.status()["indexed_at"])
 
     def test_unbound_search_requires_bilingual_topic_support(self):
         self.build(self.source)

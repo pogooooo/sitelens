@@ -48,7 +48,18 @@ export function Login({ onLogin, logo }: { onLogin: () => void, logo: ReactNode 
   return <main className="login"><section className="card login-card">
     {logo}
     <h1>{mode === 'signup' ? '회원가입' : '워크스페이스 로그인'}</h1>
-    <p className="muted">개인 계정으로 로그인한 뒤 운영자에게 받은 검사 키를 등록할 수 있습니다.</p>
+    {mode==='login' && <a className="button secondary demo-start" href="/demo">로그인 없이 체험하기 <ArrowRight size={16}/></a>}
+    {local && mode === 'login' && <details className="login-help">
+      <summary>내 PC 관리자 시작 · <span>로컬 관리자 키로 로그인</span></summary>
+      <p>이 PC에서 직접 설치했다면 가상 환경을 활성화한 터미널에서 <code>sitelens operator-key</code>로 관리자 키를 확인하세요. 관리자 계정은 별도 검사 키가 필요 없습니다. 키를 다른 사람에게 보내지 마세요.</p>
+      <form onSubmit={event => void submit(event, true)}>
+        <label htmlFor="local-admin-key">로컬 관리자 키</label>
+        <div className="input-icon"><KeyRound size={17} /><input id="local-admin-key" name="key" type="password"
+          autoComplete="off" required maxLength={128} /></div>
+        <button className="button secondary" disabled={busy}>관리자 로그인</button>
+      </form>
+    </details>}
+    <p className="muted">공유 워크스페이스 회원은 개인 계정으로 로그인한 뒤 계정과 권한에서 공용 검사 키를 요청하고 등록하세요.</p>
     <form key={mode} onSubmit={event => void submit(event)}>
       <label htmlFor="account-username">사용자 이름</label>
       <div className="input-icon"><UserRound size={17} /><input id="account-username" name="username" value={username} onChange={e => setUsername(e.target.value)}
@@ -66,15 +77,6 @@ export function Login({ onLogin, logo }: { onLogin: () => void, logo: ReactNode 
       setError('')
       setInfo('')
     }}>{mode === 'signup' ? '로그인으로 돌아가기' : '회원가입'}</button>
-    {local && mode === 'login' && <details className="login-help">
-      <summary>로컬 관리자 키로 로그인</summary>
-      <form onSubmit={event => void submit(event, true)}>
-        <label htmlFor="local-admin-key">로컬 관리자 키</label>
-        <div className="input-icon"><KeyRound size={17} /><input id="local-admin-key" name="key" type="password"
-          autoComplete="off" required maxLength={128} /></div>
-        <button className="button secondary" disabled={busy}>관리자 로그인</button>
-      </form>
-    </details>}
   </section></main>
 }
 
@@ -101,13 +103,15 @@ function ScanKeyAdmin() {
     <form onSubmit={async event => {
       event.preventDefault()
       if (busy) return
-      const fields = new FormData(event.currentTarget)
+      const form = event.currentTarget
+      const fields = new FormData(form)
       setBusy(true)
       setError('')
       setIssued(null)
       setCopied(false)
       try {
         setIssued(await api<ScanKey & { key: string }>('/admin/scan-key/rotate', jsonPost({ valid_days: Number(fields.get('days')) })))
+        form.reset()
         setRefresh(value => value + 1)
       } catch (failure) {
         setError((failure as Error).message)
@@ -118,7 +122,7 @@ function ScanKeyAdmin() {
       <label htmlFor="scan-key-days">유효 일수</label>
       <input className="field" id="scan-key-days" name="days" type="number" min={1} max={365} defaultValue={30} required />
       {status?.configured && <label className="checkbox"><input type="checkbox" required />이전 키와 그 권한을 만료합니다.</label>}
-      <button className="button primary" disabled={busy}>{busy ? '발급 중…' : status?.configured ? '검사 키 교체' : '검사 키 발급'}</button>
+      <button className="button primary" disabled={busy || !status}>{busy ? '발급 중…' : status?.configured ? '검사 키 교체' : '검사 키 발급'}</button>
     </form>
     {error && <Notice error>{error}</Notice>}
     {issued && <div className="key-output">
@@ -145,9 +149,12 @@ function KeyRequests({ admin }: { admin: boolean }) {
   const action = useAction()
   const [refresh, setRefresh] = useState(0)
   const reload = () => setRefresh(n => n + 1)
-  const own = useResource<KeyRequest | null>(admin ? null : '/scan-key-requests/me', refresh)
-  const inbox = useResource<{user_id: string, username: string, requested_at: string}[]>(admin ? '/admin/scan-key-requests' : null, refresh)
+  const own = useResource<KeyRequest | null>(admin ? null : '/scan-key-requests/me', refresh, 8000)
+  const inbox = useResource<{user_id: string, username: string, requested_at: string}[]>(admin ? '/admin/scan-key-requests' : null, refresh, 8000)
+  const last = (admin ? inbox : own).checkedAt
   return <section className="card padded"><h2>{admin ? '검사 키 요청함' : '검사 키 요청'}</h2>
+    <div className="actions"><button type="button" className="button secondary" onClick={reload}>새로고침</button>
+      <small>{last ? '마지막 확인 ' + new Date(last).toLocaleTimeString('ko-KR') : '갱신 시각 없음'} · 8초마다 확인</small></div>
     {admin ? <><p>요청자에게 공용 키를 별도로 전달한 후 처리 완료로 표시하세요.</p>
       {inbox.data?.length === 0 && <p>대기 중인 요청이 없습니다.</p>}
       {inbox.data?.map(row => <div key={row.user_id} className="actions"><strong>{row.username}</strong><small>{new Date(row.requested_at).toLocaleString('ko-KR')}</small>
@@ -195,7 +202,8 @@ export function AccessPage() {
         setError('')
         setBusy(true)
         try {
-          setSession(await api<Session>('/scan-grant', jsonPost({ key })))
+          const granted = await api<Session>('/scan-grant', jsonPost({ key }))
+          setSession({...granted, session_expires_at:session.session_expires_at})
           if (returnTo) navigate(returnTo, { replace: true })
         } catch (failure) {
           setError((failure as Error).message)

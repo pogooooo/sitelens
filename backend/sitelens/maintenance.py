@@ -425,6 +425,15 @@ def retention_cleanup(*, days=30, dry_run=True, data_dir=None, now=None):
             "SELECT f.run_id FROM finding_explanations l JOIN findings f ON f.id=l.finding_id "
             "JOIN explanations e ON e.id=l.explanation_id WHERE e.status IN ('queued','running')")}
         eligible -= protected_ai
+        # Do not expire the source of a recent decision, or of unfinished work.
+        reviews = db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='issue_events'").fetchone()
+        if reviews:
+            eligible.difference_update(row[0] for row in db.execute(
+                "SELECT f.run_id FROM issue_events h JOIN findings f ON f.id=h.finding_id "
+                "WHERE julianday(h.created_at)>=julianday(?) OR (h.status IN ('open','working','recheck') "
+                "AND h.id=(SELECT max(id) FROM issue_events WHERE project_id=h.project_id AND issue_key=h.issue_key))",
+                (cutoff_text,)))
+
         # Every retained run/plan/comparison retains its baseline transitively.
         while True:
             retained = set(run_refs) - eligible
@@ -468,6 +477,8 @@ def retention_cleanup(*, days=30, dry_run=True, data_dir=None, now=None):
             remove(table, selected)
         remove("finding_explanations", "finding_id IN (SELECT id FROM findings WHERE " + selected + ")")
         remove("explanations", orphaned, (cutoff_text,))
+        if reviews:
+            remove("issue_events", "finding_id IN (SELECT id FROM findings WHERE " + selected + ")")
         remove("findings", selected)
         remove("evidence", selected)
         remove("plans", "id IN (SELECT id FROM maintenance_plans)")

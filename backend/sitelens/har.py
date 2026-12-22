@@ -32,7 +32,7 @@ def digest(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
-def normalized_url(value: str, *, registration=False) -> tuple[str, str]:
+def normalized_url(value: str, *, registration=False, offline=False) -> tuple[str, str]:
     if not isinstance(value, str) or not 1 <= len(value) <= 2048:
         raise ValueError
     if any(char.isspace() or ord(char) < 32 or ord(char) == 127 for char in value) or "\\" in value:
@@ -55,7 +55,7 @@ def normalized_url(value: str, *, registration=False) -> tuple[str, str]:
         ):
             raise ValueError from None
     else:
-        if registration:
+        if registration and not (offline and ipaddress.ip_address(host).is_loopback):
             raise ValueError
     authority = f"[{host}]" if ":" in host else host
     if port is not None and port != default_port:
@@ -222,7 +222,8 @@ def normalize_entry(entry, index, url, budget):
     return normalized, metadata, len(body) + len(request_body)
 
 
-def prepare(data: bytes, origin: str):
+def prepare(data: bytes, origin: str, *, project_url=None):
+    """Browser selections apply to offline imports only. Never update online scopes."""
     def reject_constant(_):
         raise ValueError
 
@@ -237,15 +238,47 @@ def prepare(data: bytes, origin: str):
         raise HarError(f"HAR에는 최대 {MAX_ENTRIES:,}개의 항목을 넣을 수 있습니다.")
     coverage = dict(total=len(entries), out_of_scope=0, invalid=0, oversized=0,
                     missing_body=0, included=0, imported=0, unlinked_alerts=0, unknown_variants=0)
+    selection = log.get("_sitelens") if project_url else None
+    indices = list(range(1, len(entries) + 1))
+    permitted = {origin}
+    exact = False
+    if selection is not None:
+        try:
+            choice = require_dict(selection)
+            indices, total = choice["indices"], choice["total"]
+            selected = choice["origins"]
+            fingerprint = choice["original_sha256"]
+            invalid = choice["invalid"]
+            exact = choice["exact"]
+            if (type(total) is not int or not len(entries) <= total <= MAX_ENTRIES
+                    or type(invalid) is not int or not 0 <= invalid <= total-len(entries)
+                    or not isinstance(indices, list) or len(indices) != len(entries)
+                    or any(type(i) is not int or not 1 <= i <= total for i in indices)
+                    or indices != sorted(set(indices)) or not isinstance(fingerprint, str)
+                    or not re.fullmatch(r"[a-f0-9]{64}", fingerprint) or type(exact) is not bool
+                    or not isinstance(selected, list) or not 1 <= len(selected) <= 12
+                    or any(normalized_url(u)[1] != u for u in selected)):
+                raise ValueError
+            permitted = set(selected)
+            if permitted != {origin} and choice.get("confirmed") is not True:
+                raise ValueError
+            coverage.update(total=total, invalid=invalid, out_of_scope=total-len(entries)-invalid,
+                            original_sha256=fingerprint, exact_path=exact)
+        except (ValueError, TypeError, KeyError, UnicodeError):
+            raise HarError("선택한 출처와 원본 순번을 확인해 주세요.") from None
     prepared, evidence = [], []
     budget = MAX_BODIES
-    for index, entry in enumerate(entries, start=1):
+    for index, entry in zip(indices, entries):
         try:
             url, entry_origin = normalized_url(entry["request"]["url"])
-            if entry_origin != origin:
+            if entry_origin not in permitted or (exact and urlsplit(url).path != urlsplit(project_url).path):
+                if selection is not None:
+                    raise HarError("선택한 범위와 전송된 요청의 주소가 다릅니다. 기록을 다시 선택하세요.")
                 coverage["out_of_scope"] += 1
                 continue
             normalized, metadata, size = normalize_entry(entry, index, url, budget)
+        except HarError:
+            raise
         except OverflowError:
             coverage["oversized"] += 1
             continue
@@ -258,7 +291,12 @@ def prepare(data: bytes, origin: str):
         coverage["missing_body"] += not metadata["body_complete"]
     if not prepared:
         raise HarError("선택한 사이트와 출처가 같고 분석 가능한 HTTP 응답이 HAR에 없습니다.")
-    coverage.update(included=len(prepared), source_sha256=digest(data))
+    counts = {}
+    for item in evidence:
+        counts[item["origin"]] = counts.get(item["origin"], 0) + 1
+    coverage.update(included=len(prepared), source_sha256=digest(data), origin_counts=counts,
+                    cookie_header_coverage="recorded_only",
+                    set_cookie_header_count=sum(bool(item["set_cookie_attributes"]) for item in evidence))
     analysis = encode({"log": {"version": "1.2", "creator": {"name": "SiteLens", "version": "0.1"},
                                "entries": prepared}}).encode("utf-8")
     coverage["analysis_sha256"] = digest(analysis)

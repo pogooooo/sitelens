@@ -29,12 +29,13 @@ export type RunState = 'queued' | 'running' | 'completed' | 'partial' | 'failed'
 export type RunKind = 'har' | 'discover' | 'scan' | 'verify_actor' | 'retest'
 export type Severity = 'informational' | 'low' | 'medium' | 'high'
 export type Project = {
+  alias?: string, archived?: boolean, last_at?: string, last_count?: number,
   id: string, url: string, origin: string, environment: Environment, created_at: string,
   owner_id?: string, revision?: number, scope_paths?: string[], is_example?: boolean, reviewed_environment?: Environment | null,
   start_mode?: 'online' | 'har', last_run_id?: string | null, last_kind?: RunKind, last_state?: RunState,
 }
 export type Session = {
-  authenticated: true,
+  authenticated: true, session_expires_at?: number,
   user: { id: string, username: string, role: 'admin' | 'member' },
   scan_authorized: boolean, grant_expires_at: number | null,
 }
@@ -64,7 +65,7 @@ export type Explanation = {
 }
 export type Health = {
   knowledge?: {
-    search_ready: boolean, embedding_ready: boolean, ai_configured: boolean,
+    indexed_at?: number, reference_at?: number, search_ready: boolean, embedding_ready: boolean, ai_configured: boolean,
     documents: number, chunks: number, snapshot: string | null, ai_worker_ready?: boolean,
     reference_ready?: boolean, reference_documents?: number, reference_chunks?: number,
   },
@@ -83,7 +84,8 @@ export type Run = {
     example?: 'baseline' | 'fixed',
     import_error?: boolean, pagination_incomplete?: boolean, out_of_profile_alerts?: number, origin: string,
     online?: { pages?: number, requests?: number, inputs?: number, blocked?: number, truncated?: boolean, complete?: boolean, reason_codes?: string[] },
-    cookie_header_coverage?: string, set_cookie_header_count?: number,
+    origin_counts?: Record<string, number>, sample_kind?: string, note?: string, exact_path?: boolean,
+    original_sha256?: string, source_sha256?: string, cookie_header_coverage?: string, set_cookie_header_count?: number,
   },
 }
 export type LoginEvent = {
@@ -91,7 +93,7 @@ export type LoginEvent = {
   username?: string | null,
 }
 export type RunActivity = Pick<Run, 'id' | 'state' | 'created_at' | 'started_at' | 'finished_at'> & {
-  origin: string, finding_count: number, kind?: RunKind, requested_by?: string | null, username?: string | null,
+  project_alias?: string, note?: string, sample_kind?: string, origin: string, finding_count: number, kind?: RunKind, requested_by?: string | null, username?: string | null,
 }
 export type Finding = {
   id: string, run_id: string, plugin_id: string, alert_ref: string, group: string, title: string,

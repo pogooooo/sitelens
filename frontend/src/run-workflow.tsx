@@ -22,6 +22,8 @@ const reasonLabels: Record<string, string> = {
   BROWSER_UNVERIFIED: '수집용 브라우저의 준비 상태를 확인하지 못했습니다. 운영자에게 브라우저 상태 확인을 요청하세요.',
   ENGINE_FAILURE: '분석기가 작업을 마치지 못했습니다. 운영자에게 이 작업의 상태 코드를 전달하세요.',
   COMPARISON_SCOPE_CHANGED: '두 작업의 검사 범위가 달라 직접 비교하기 어렵습니다.',
+
+  RESULT_WRITE_FAILED: '결과 저장에 실패했습니다. 저장 공간과 실행기 상태를 확인한 뒤 다시 시도하세요.',
   POSITIVE_FIX_EVIDENCE_MISSING: '경고는 반복되지 않았지만 수정 여부를 판단할 정상 대조 기록이 부족합니다.',
   RETEST_CASE_INCOMPLETE: '재검사의 관찰 기록이 불완전합니다.',
   NETWORK_UNVERIFIED: '네트워크 격리 확인이 필요합니다.',
@@ -132,17 +134,24 @@ export function CaseDetail({ item }: { item: RunCase }) {
 }
 
 function Reports({ run }: { run: Run }) {
+  const [params] = useSearchParams()
+  const before = run.kind==='har' && (run.state==='completed' || run.state==='partial') ? params.get('before') || undefined : undefined
+  return <ReportFiles key={run.id+(before || '')} run={run} before={before}/>
+}
+
+function ReportFiles({run,before}:{run:Run,before?:string}) {
   const action = useAction()
   const [reports, setReports] = useState<Partial<Record<ReportDownload['format'], ReportDownload>>>({})
   const formats = [['json', 'JSON'], ['markdown', 'Markdown']] as const
   return <section className="card padded">
     <CardTitle icon={Download} title="결과 보고서" description="검사 상태, 관찰 범위, 마스킹한 증거를 파일로 저장합니다." />
+    {before && <p className="review-count">선택한 이전 HAR와의 비교, 증거 연결, 보류 사유도 함께 저장합니다. 기준 {before.slice(0,8)}…</p>}
     <div className="actions">{formats.map(([format, label]) => {
       const report = reports[format]
       return report ? <a key={format} className="button primary" href={apiPrefix + '/reports/' + encodeURIComponent(report.id)}
         download={'sitelens-' + run.id + (format === 'json' ? '.json' : '.md')}>{label} 내려받기 <Download size={16} /></a>
         : <button key={format} className="button secondary" type="button" disabled={action.busy} onClick={() => {
-          void action.run(() => api<ReportDownload>('/runs/' + encodeURIComponent(run.id) + '/reports', jsonPost({ format })), result => {
+          void action.run(() => api<ReportDownload>('/runs/' + encodeURIComponent(run.id) + '/reports', jsonPost({ format, before })), result => {
             setReports(previous => ({ ...previous, [format]: result }))
           })
         }}>{label} 보고서 만들기</button>
@@ -160,9 +169,9 @@ export function RunOverview({ run, cases, caseError, groupCount }: CaseProps) {
   const complete = run.state === 'completed'
   const count = run.finding_count ?? 0
   return <section className="card padded focus-overview">
-    <h2>이번 검사에서 확인한 내용</h2>
+    <h2>{run.state==='partial'?'일부만 확인한 결과':complete?'이번 검사에서 확인한 내용':'분석이 끝나기 전에 종료됐습니다'}</h2>
     <p>{complete || run.state === 'partial' ? (count ? count + '회 관찰' + (groupCount === undefined ? '' : ' · ' + groupCount + '개 그룹') + '. 같은 경고가 여러 응답에서 관찰되면 각각 집계합니다.' :
-      '저장된 경고가 없습니다. 확인한 항목과 수집 범위를 함께 살펴보세요.') : '작업이 중간에 종료되었습니다. 저장된 경고 ' + count + '건입니다. 아래 작업 상태에서 원인을 확인하세요.'}</p>
+      '확인한 범위에서만 경고가 없습니다. 기록하지 않은 화면은 별도 확인이 필요합니다.') : '작업이 중간에 종료되었습니다. 저장된 경고 ' + count + '건입니다. 아래 작업 상태에서 원인을 확인하세요.'}</p>
     {har ? <p className="muted">HAR 기록에서 확인한 응답 설정입니다. 소스 코드와 역할별 권한은 별도로 점검할 수 있습니다.</p> : <>
       {caseError ? <Notice error>{caseError}</Notice> : !cases ? <p role="status">판정 기록을 읽는 중…</p> :
         <dl className="case-overview">{[['xss', 'XSS'], ['authz', '접근 권한']].map(([kind, label]) => {

@@ -1,3 +1,4 @@
+import { Notice } from './ui'
 import { useEffect, useId, useRef, useState } from 'react'
 import { BookOpen, ExternalLink, Search, Sparkles } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -101,12 +102,16 @@ export function KnowledgePage() {
       <Link className={'button ' + (cves ? 'primary' : 'secondary')} to="/knowledge?tab=cve"
         aria-current={cves ? 'page' : undefined}>취약점 DB</Link>
     </nav>
-    {cves ? <CveSearch /> : <KnowledgeDocuments />}
+    {cves ? <CveSearch key={params.get('id') || ''} initial={/^CVE-\d{4}-\d{4,}$/i.test(params.get('id')||'')?params.get('id')! : ''}/> : <KnowledgeDocuments />}
   </>
 }
 
 function KnowledgeDocuments() {
-  const { health } = useWorkspace()
+  const { session } = useWorkspace()
+  const [tick,update] = useState(0)
+  const {data:health,error:healthError} = useResource<import('./api').Health>('/health/ready',tick,15000)
+  const k=health?.knowledge
+  const stamp=(t?:number)=>t ? new Date(t*1000).toLocaleString('ko-KR') : '기록 없음'
   const [input, setInput] = useState('')
   const [query, setQuery] = useState('')
   const [refresh, setRefresh] = useState(0)
@@ -125,7 +130,22 @@ function KnowledgeDocuments() {
 
   return <>
     <section className="card padded">
-      <form className="knowledge-search" role="search" onSubmit={event => {
+      <div className="review-line"><h2>워크스페이스 공식 자료</h2>
+        <button className="button secondary" onClick={()=>update(n=>n+1)}>준비 상태 다시 확인</button></div>
+      {healthError && <Notice error>{healthError}</Notice>}
+      {k && <div className="review-copy">
+        <p>검토 문서 {k.documents}개 · {k.search_ready ? (k.embedding_ready?'키워드 + 의미 검색':'키워드 검색'):'준비 필요'}<br/><small>색인 파일 갱신 {stamp(k.indexed_at)}</small></p>
+        <p>OWASP·ZAP 참고 문서 {k.reference_documents ?? 0}개 · {k.reference_ready?'키워드 검색':'준비 필요'}<br/><small>색인 파일 갱신 {stamp(k.reference_at)}</small></p>
+        <p>AI 설명 · {!k.ai_configured?'연결 설정 없음':k.ai_worker_ready?'작업자 준비됨 · 서버 응답 미확인':'작업자 대기 중'}</p>
+        <small>문서 검색은 로컬에서 처리합니다. 외부 취약점 조회와 AI 설명은 별도로 요청할 때만 사용합니다.</small>
+      </div>}
+      {session.user.role==='admin' ? <details className="coverage-details" open={unavailable}><summary>관리자 색인 준비 방법</summary>
+        <p>설치 폴더에서 가상 환경을 활성화하고 README의 공식 자료 준비 절차를 따르세요.</p>
+        <p><code>sitelens knowledge-build --lexical-only</code> · 검토 문서 키워드 색인 준비</p>
+        <p><code>sitelens knowledge-sync</code> · 외부 공식 자료 다운로드와 색인 갱신</p>
+        <p><code>sitelens knowledge-status</code> · 상태 확인 후 위에서 다시 확인</p>
+      </details> : unavailable && <Notice>관리자에게 공식 자료 색인 준비를 요청하세요.</Notice>}
+      <form className="knowledge-search"  role="search" onSubmit={event => {
         event.preventDefault()
         runSearch(input.trim())
       }}>

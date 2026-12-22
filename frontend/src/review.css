@@ -1,0 +1,134 @@
+.review-copy,
+.review-line,
+.origin-list,
+.recent-site,
+.review-count,
+.rule-item,
+.coverage-details,
+.file-picker {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.review-copy p,
+.rule-item p {
+  margin: 10px 0;
+  line-height: 1.7;
+}
+.review-copy small,
+.review-line small,
+.rule-item p {
+  color: var(--muted);
+}
+.review-copy h2,
+.resume h2 {
+  margin: 0;
+}
+.review-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+.review-line .actions {
+  margin: 0;
+}
+.resume {
+  border-left: 4px solid var(--accent);
+}
+.review-count {
+  background: var(--accent-bg);
+  color: #403483;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.import-grid {
+  align-items: start;
+}
+.har-select {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.origin-list {
+  max-height: 265px;
+  overflow: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+ul.origin-list {
+  padding-left: 24px;
+}
+.origin-list .checkbox {
+  margin: 10px 0;
+}
+.origin-list input {
+  flex: none;
+}
+.project-columns .recent-site {
+  padding: 10px 0;
+}
+.recent-site .coverage-details {
+  padding: 8px 0;
+  margin: 0;
+}
+.coverage-details summary,
+.rule-item summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+.coverage-details input[type='file'],
+.coverage-details select {
+  max-width: 100%;
+  min-width: 0;
+}
+.focus-input .actions .checkbox {
+  margin: 0;
+}
+.review-copy a:not(.button),
+.notice a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#example > section + section,
+.review-copy + .card {
+  margin-top: 16px;
+}
+[id^='row-']:target,
+[id^='row-']:focus-within {
+  background: var(--accent-bg);
+}
+.rule-item {
+  align-items: flex-start;
+}
+.review-copy .focus-results {
+  max-width: 100%;
+}
+.review-copy .focus-results small {
+  white-space: normal;
+}
+@media (max-width: 640px) {
+  .resume .actions {
+    width: 100%;
+    gap: 8px;
+  }
+  .resume .button {
+    flex: 1;
+    padding: 10px 8px;
+  }
+  .review-copy .field {
+    width: 100%;
+  }
+  .origin-list {
+    padding: 5px 8px;
+  }
+  .review-line > *,
+  .review-copy .actions,
+  .review-copy .focus-results li {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

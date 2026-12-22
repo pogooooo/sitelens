@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { api } from './api'
 
 export function useResource<T>(path: string | null, refresh = 0, interval = 0, shouldPoll?: (data: T) => boolean) {
-  const [state, setState] = useState<{ path: string | null, data?: T, error?: string }>({ path })
+  const [state, setState] = useState<{ path: string | null, data?: T, error?: string, checkedAt?: number }>({ path })
   useEffect(() => {
     if (path === null) return
     const resourcePath = path
@@ -12,7 +12,7 @@ export function useResource<T>(path: string | null, refresh = 0, interval = 0, s
       try {
         const data = await api<T>(resourcePath, { signal: controller.signal })
         if (controller.signal.aborted) return
-        setState({ path, data })
+        setState({ path, data, checkedAt: Date.now() })
         if (interval && (!shouldPoll || shouldPoll(data))) timer = setTimeout(read, interval)
       } catch (error) {
         if (controller.signal.aborted) return

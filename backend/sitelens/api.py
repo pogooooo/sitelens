@@ -17,7 +17,7 @@ from starlette.staticfiles import StaticFiles
 
 from .ai import Intent, load_ai_config
 from .catalog import ENGINE, ENGINE_HASH, LABELS, REGISTRY, RULES
-from .db import audit, connect, encode, initialize, now
+from .db import audit, connect, encode, event, initialize, now
 from .explanations import (ExplanationQueueFull, ExplanationBudgetExceeded, ExplanationRetryUnavailable,
                            ExplanationWorkerUnavailable, find_explanation, find_finding_explanation,
                            finding_knowledge, queue_explanation)
@@ -118,6 +118,7 @@ class ProjectInput(BaseModel):
     url: str = Field(min_length=1, max_length=2048)
     environment: Literal["production", "test", "unknown"]
     confirm_authorized: StrictBool
+    alias: str = Field(default="", max_length=60)
     start_mode: Literal['har'] = 'har'
 
 
@@ -154,6 +155,7 @@ def project(db, project_id):
 
 def project_view(row):
     result = dict(row)
+    result['archived'] = bool(result.get('archived'))
     result['is_example'] = bool(result['is_example'])
     if isinstance(result.get('scope_paths'), str):
         result['scope_paths'] = json.loads(result['scope_paths'])
@@ -177,6 +179,7 @@ def ready(request: Request):
     references = request.app.state.references.status()
     knowledge.update(reference_ready=references["search_ready"], reference_documents=references["documents"],
                      reference_chunks=references["chunks"])
+    knowledge["reference_at"] = references.get("indexed_at")
     knowledge.update(ai_configured=request.app.state.ai_config is not None, ai_worker_ready=ai_ready)
     return {"database": True, "worker": worker, "har_ready": engine, "online_ready": False, 'release': RELEASE,
             "knowledge": knowledge,
@@ -188,10 +191,10 @@ def ready(request: Request):
 def projects(request: Request):
     with connect() as db:
         user = request.state.principal
-        rows = db.execute("""SELECT p.*, r.id AS last_run_id, r.kind AS last_kind, r.state AS last_state
+        rows = db.execute("""SELECT p.*, r.id AS last_run_id, r.kind AS last_kind, r.state AS last_state, r.created_at AS last_at, (SELECT count(*) FROM findings f WHERE f.run_id=r.id) AS last_count
                              FROM projects p LEFT JOIN runs r ON r.id=(
                                  SELECT id FROM runs WHERE project_id=p.id ORDER BY created_at DESC,id DESC LIMIT 1)
-                             WHERE ?='admin' OR p.owner_id=? ORDER BY p.created_at DESC,p.id DESC""",
+                             WHERE ?='admin' OR p.owner_id=? ORDER BY COALESCE(r.created_at,p.created_at) DESC,p.id DESC""",
                           (user['role'], user['id']))
         return [project_view(row) for row in rows]
 
@@ -201,9 +204,9 @@ def register(payload: ProjectInput, request: Request):
     if not payload.confirm_authorized:
         raise ApiError(403, "AUTHORIZATION_REQUIRED", "사이트 검사 권한을 확인해 주세요.")
     try:
-        url, origin = normalized_url(payload.url, registration=True)
+        url, origin = normalized_url(payload.url, registration=True, offline=payload.start_mode == "har")
     except (ValueError, UnicodeError):
-        raise ApiError(422, "INVALID_URL", "자격 증명, 쿼리, 프래그먼트가 없는 HTTP(S) 도메인 URL을 입력해 주세요.") from None
+        raise ApiError(422, "INVALID_URL", "HTTP(S) 주소만 입력하세요. 로그인 정보와 ? 또는 # 뒤의 값은 지워 주세요. 로컬 IP는 HAR 기록 분석에서만 지원합니다.") from None
     if origin == EXAMPLE_ORIGIN:
         raise ApiError(422, 'EXAMPLE_PROJECT_REQUIRED', '내장 시험 주소는 프로젝트 화면의 예제 검사로 시작해 주세요.')
     stamp = now()
@@ -212,10 +215,28 @@ def register(payload: ProjectInput, request: Request):
                scope_paths=[__import__('urllib.parse', fromlist=['urlsplit']).urlsplit(url).path or '/'])
     with connect(write=True) as db:
         row['start_mode'] = payload.start_mode
-        db.execute("""INSERT INTO projects(id,url,origin,environment,authorized_at,created_at,owner_id,revision,scope_paths,start_mode)
-                   VALUES(:id,:url,:origin,:environment,:authorized_at,:created_at,:owner_id,:revision,:scope_paths,:start_mode)""",
+        row['alias'] = payload.alias.strip()
+        db.execute("""INSERT INTO projects(id,url,origin,environment,authorized_at,created_at,owner_id,revision,scope_paths,start_mode,alias)
+                   VALUES(:id,:url,:origin,:environment,:authorized_at,:created_at,:owner_id,:revision,:scope_paths,:start_mode,:alias)""",
                    dict(row, scope_paths=encode(row['scope_paths'])))
     return row
+
+
+class ProjectLabel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    alias: str = Field(max_length=60)
+    archived: StrictBool
+
+
+@protected.patch("/projects/{project_id}/label")
+def label_project(project_id: str, payload: ProjectLabel, request: Request):
+    with connect(write=True) as db:
+        auth.assert_project(db, project_id, request.state.principal)
+        if project(db, project_id)["is_example"]:
+            raise ApiError(409, "EXAMPLE_READ_ONLY", "내장 예제의 이름과 보관 여부는 변경할 수 없습니다.")
+        db.execute("UPDATE projects SET alias=?, archived=? WHERE id=?",
+                   (payload.alias.strip(), payload.archived, project_id))
+        return project_view(project(db, project_id))
 
 
 @protected.patch("/projects/{project_id}/environment")
@@ -252,13 +273,19 @@ def download_example_har():
 
 
 @protected.get("/projects/{project_id}/runs")
-def list_runs(project_id: str, limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0, le=1_000_000)):
+def list_runs(project_id: str, limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0, le=1_000_000),
+              before_har: str | None = None):
     with connect() as db:
         project(db, project_id)
+        until = None
+        if before_har:
+            until = one(db, "SELECT created_at FROM runs WHERE id=? AND project_id=? AND kind='har'",
+                        (before_har, project_id))["created_at"]
         rows = db.execute(
             """SELECT r.*, (SELECT COUNT(*) FROM findings WHERE run_id=r.id) AS finding_count
-               FROM runs r WHERE project_id=? ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?""",
-            (project_id, limit, offset),
+               FROM runs r WHERE project_id=? AND (? IS NULL OR (kind='har' AND state IN ('completed','partial') AND created_at<?))
+               ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?""",
+            (project_id, until, until, limit, offset),
         )
         return [public_run(row) for row in rows]
 
@@ -275,7 +302,7 @@ def login_history(request: Request, limit: int = Query(25, ge=1, le=100), offset
 def run_history(request: Request, limit: int = Query(25, ge=1, le=100), offset: int = Query(0, ge=0, le=1_000_000)):
     with connect() as db:
         rows = db.execute(
-            """SELECT r.id,p.origin,r.state,r.created_at,r.started_at,r.finished_at,r.kind,r.requested_by,u.username,
+            """SELECT r.id,p.origin,r.state,r.created_at,r.started_at,r.finished_at,r.kind,r.requested_by,u.username,p.alias AS project_alias,json_extract(r.coverage,'$.note') AS note,coalesce(json_extract(r.coverage,'$.sample_kind'),json_extract(r.coverage,'$.example')) AS sample_kind,
                       (SELECT COUNT(*) FROM findings WHERE run_id=r.id) AS finding_count
                FROM runs r JOIN projects p ON p.id=r.project_id LEFT JOIN users u ON u.id=r.requested_by
                WHERE ?='admin' OR p.owner_id=? ORDER BY r.created_at DESC,r.id DESC LIMIT ? OFFSET ?""",
@@ -296,16 +323,34 @@ def replay(db, project_id, key, body_hash):
 def enqueue(project_id, key, data, cipher, requested_by=None):
     body_hash = digest(data)
     with connect() as db:
-        scope = project(db, project_id)["origin"]
+        target = project(db, project_id)
+        scope = target["origin"]
         previous = replay(db, project_id, key, body_hash)
         if previous:
             return previous
         if not worker_status(db)[1]:
             raise ApiError(503, "ENGINE_UNVERIFIED", "격리된 ZAP 실행기와 워커를 준비해 주세요.", retryable=True)
     try:
-        analysis, evidence, coverage = prepare(data, scope)
+        analysis, evidence, coverage = prepare(data, scope, project_url=target["url"])
     except HarError as exc:
         raise ApiError(422, "INVALID_HAR", str(exc)) from None
+    if target['is_example'] and set(coverage["origin_counts"]) != {scope}:
+        raise ApiError(422, "EXAMPLE_SCOPE", "예제에서는 예제 주소의 기록만 선택하세요.")
+    if target['is_example'] or EXAMPLE_ORIGIN in coverage['origin_counts']:
+        sample = HAR_PATH.read_bytes()
+        original = coverage.get("original_sha256", body_hash)
+        known = original == digest(sample)
+        if known:
+            source = json.loads(sample)["log"]["entries"]
+            known = coverage["total"] == len(source) and all(
+                item["entry_sha256"] == digest(encode(source[item["entry_index"] - 1]).encode())
+                for item in evidence)
+        if known or target['is_example']:
+            coverage["sample_kind"] = "built_in" if known else "example_upload"
+    if 'original_sha256' in coverage:
+        note = json.loads(data)["log"]["_sitelens"].get("note", "")
+        if isinstance(note, str):
+            coverage["note"] = note.strip()[:80]
     encrypted = cipher.encrypt(analysis)
     with connect(write=True) as db:
         previous = replay(db, project_id, key, body_hash)
@@ -323,6 +368,7 @@ def enqueue(project_id, key, data, cipher, requested_by=None):
         db.execute("INSERT INTO runs(id,project_id,state,stage,created_at,coverage,requested_by) VALUES(?,?,'queued','queued',?,?,?)",
                    (run_id, project_id, now(), encode(coverage), requested_by))
         db.execute("INSERT INTO idempotency VALUES(?,?,?,?)", (project_id, key, body_hash, run_id))
+        event(db, run_id, "queued", "HAR 분석을 대기열에 등록했습니다.")
         db.execute("INSERT INTO queued_har VALUES(?,?)", (run_id, encrypted))
         db.executemany("INSERT INTO evidence VALUES(?,?,?)",
                        ((run_id, row["entry_index"], encode(row)) for row in evidence))
@@ -359,6 +405,7 @@ def cancel_run(run_id: str):
             db.execute("UPDATE runs SET state='cancelled',stage='finished',finished_at=? WHERE id=?", (now(), run_id))
             db.execute("DELETE FROM queued_har WHERE run_id=?", (run_id,))
             db.execute("DELETE FROM queued_online WHERE run_id=?", (run_id,))
+            event(db, run_id, "cancelled", "대기 중인 작업을 취소했습니다.")
         elif row["state"] == "running":
             db.execute("UPDATE runs SET cancel_requested=1 WHERE id=?", (run_id,))
         return public_run(one(db, "SELECT * FROM runs WHERE id=?", (run_id,)))
@@ -384,9 +431,14 @@ def finding_groups(run_id: str):
     with connect() as db:
         one(db, "SELECT id FROM runs WHERE id=?", (run_id,))
         rows = db.execute("""
-            SELECT plugin_id, alert_ref, severity, verification, COUNT(*) AS count, MIN(id) AS id
-            FROM findings WHERE run_id=?
-            GROUP BY plugin_id, alert_ref, severity, verification
+            SELECT plugin_id, alert_ref, severity, verification, count, id
+            FROM (
+                SELECT plugin_id,alert_ref,severity,verification,id,
+                       count(*) OVER family AS count,
+                       row_number() OVER (family ORDER BY entry_index,id) AS position
+                FROM findings WHERE run_id=?
+                WINDOW family AS (PARTITION BY plugin_id,alert_ref,severity,verification)
+            ) WHERE position=1
             ORDER BY CASE severity WHEN 'high' THEN 0 WHEN 'medium' THEN 1 WHEN 'low' THEN 2 ELSE 3 END,
                      count DESC, plugin_id, alert_ref, verification
         """, (run_id,)).fetchall()
@@ -400,7 +452,11 @@ def findings(run_id: str, cursor: str = Query("", pattern=r"^(?:[a-f0-9]{32})?$"
     with connect() as db:
         one(db, "SELECT id FROM runs WHERE id=?", (run_id,))
         selector = ''
-        args = [run_id, cursor, severity, severity]
+        after = (-1, "", "", "")
+        if cursor:
+            point = one(db, "SELECT entry_index,plugin_id,alert_ref,id FROM findings WHERE id=? AND run_id=?", (cursor, run_id))
+            after = tuple(point[k] for k in ("entry_index", "plugin_id", "alert_ref", "id"))
+        args = [run_id, *after, severity, severity]
         if group:
             ref = one(db, 'SELECT plugin_id,alert_ref,severity,verification FROM findings WHERE run_id=? AND id=?', (run_id, group))
             selector = ' AND f.plugin_id=? AND f.alert_ref=? AND f.severity=? AND f.verification IS ?'
@@ -409,7 +465,7 @@ def findings(run_id: str, cursor: str = Query("", pattern=r"^(?:[a-f0-9]{32})?$"
             """SELECT f.*, json_extract(e.metadata, '$.path') AS path,
                       json_extract(e.metadata, '$.path_tag') AS path_tag
                FROM findings f JOIN evidence e USING(run_id,entry_index)
-               WHERE f.run_id=? AND f.id>? AND (? IS NULL OR f.severity=?)""" + selector + ' ORDER BY f.id LIMIT ?',
+               WHERE f.run_id=? AND (f.entry_index,f.plugin_id,f.alert_ref,f.id)>(?,?,?,?) AND (? IS NULL OR f.severity=?)""" + selector + ' ORDER BY f.entry_index,f.plugin_id,f.alert_ref,f.id LIMIT ?',
             (*args, limit + 1),
         ).fetchall()
     return {"items": [finding(row) for row in rows[:limit]],
@@ -427,8 +483,15 @@ def get_finding(finding_id: str):
             row['case'] = json.loads(case['data']) if case else None
     row["evidence"] = json.loads(row["evidence"])
     coverage = json.loads(row.pop("coverage"))
-    row["engine"] = coverage["engine"]
+    row["engine"] = coverage.get("engine")
     return finding(row)
+
+
+@protected.get("/runs/{run_id}/har-comparison")
+def har_comparison(run_id: str, before: str = Query(pattern="^[a-f0-9]{32}$")):
+    from .har_review import compare
+    with connect() as db:
+        return compare(db, before, run_id)
 
 
 @protected.get("/knowledge/search")
@@ -522,6 +585,8 @@ def explanation_detail(explanation_id: str):
 from .workflow_api import install as install_workflow
 install_workflow(protected)
 
+from .triage import install as install_triage
+install_triage(protected)
 router.include_router(protected)
 app.include_router(router)
 
