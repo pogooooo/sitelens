@@ -38,7 +38,7 @@
 }
 .review-count {
   background: var(--accent-bg);
-  color: #403483;
+  color: var(--accent);
   border-radius: 10px;
   padding: 12px 14px;
 }
